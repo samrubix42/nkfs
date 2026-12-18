@@ -62,6 +62,7 @@ if (! function_exists('site_menu')) {
 
             return [
                 'label' => $item['label'],
+                'icon' => $item['icon'] ?? null,
                 'href' => $href,
                 'enabled' => $external || $enquiry || $href !== '#',
                 'external' => $external,

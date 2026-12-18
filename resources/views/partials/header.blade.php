@@ -30,14 +30,14 @@
 
         <div class="flex items-center gap-3 xl:gap-8">
             <a href="tel:{{ config('site.contact.phone_raw') }}" class="hidden items-center gap-3 xl:flex">
-                <span class="grid size-11 shrink-0 place-items-center rounded-[14px] bg-teal-50 text-teal-600"><x-icon name="phone" class="size-5" /></span>
+                <span class="grid size-11 shrink-0 place-items-center rounded-[14px] bg-teal-50 text-teal-600"><x-lucide-phone class="size-5" /></span>
                 <span class="leading-tight">
                     <span class="block text-xs text-muted">Call us</span>
                     <span class="block text-[0.95rem] font-semibold text-navy-900">{{ config('site.contact.phone') }}</span>
                 </span>
             </a>
             <a href="mailto:{{ config('site.contact.email') }}" class="hidden items-center gap-3 xl:flex">
-                <span class="grid size-11 shrink-0 place-items-center rounded-[14px] bg-teal-50 text-teal-600"><x-icon name="mail" class="size-5" /></span>
+                <span class="grid size-11 shrink-0 place-items-center rounded-[14px] bg-teal-50 text-teal-600"><x-lucide-mail class="size-5" /></span>
                 <span class="leading-tight">
                     <span class="block text-xs text-muted">Email us</span>
                     <span class="block text-[0.95rem] font-semibold text-navy-900">{{ config('site.contact.email') }}</span>
@@ -46,49 +46,66 @@
 
             <span class="hidden h-10 w-px bg-line xl:block" aria-hidden="true"></span>
 
-            <a href="{{ config('site.mf_login') }}" target="_blank" rel="noopener" class="btn-outline hidden !px-4 !py-2.5 md:inline-flex"><x-icon name="login" class="size-4" /> MF Login</a>
+            <a href="{{ config('site.mf_login') }}" target="_blank" rel="noopener" class="btn-outline hidden !px-4 !py-2.5 md:inline-flex"><x-lucide-log-in class="size-4" /> MF Login</a>
             <a href="{{ page_url('contact') }}" x-on:click.prevent="menu = false; $dispatch('open-enquiry')" class="btn-primary hidden !px-5 !py-2.5 whitespace-nowrap sm:inline-flex">Book Appointment</a>
 
-            <button type="button" x-on:click="menu = ! menu" :aria-expanded="menu.toString()" aria-controls="mobile-menu" aria-label="Toggle menu" class="grid size-11 place-items-center rounded-[12px] border border-line text-navy-900 xl:hidden">
-                <x-icon name="menu" class="size-5" x-show="! menu" />
-                <svg x-show="menu" x-cloak viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            <button type="button" x-on:click="menu = ! menu" :aria-expanded="menu.toString()" aria-controls="mobile-menu" :aria-label="menu ? 'Close menu' : 'Open menu'"
+                    class="relative -mr-2 grid size-11 place-items-center text-navy-900 xl:hidden">
+                <x-lucide-align-right class="size-6 transition duration-200" x-bind:class="menu && 'scale-50 opacity-0'" />
+                <x-lucide-x class="absolute size-6 scale-50 opacity-0 transition duration-200" x-bind:class="menu && '!scale-100 !opacity-100'" />
             </button>
         </div>
     </div>
 
-    {{-- Mobile / tablet menu --}}
-    <div id="mobile-menu" x-show="menu" x-collapse x-cloak class="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-line bg-white xl:hidden">
-        <nav class="container-x flex flex-col gap-1 py-3" aria-label="Mobile">
+    {{-- Mobile / tablet menu: plain icon + text rows, no borders or boxes --}}
+    <div id="mobile-menu" x-show="menu" x-collapse x-cloak class="max-h-[calc(100dvh-5rem)] overflow-y-auto bg-white xl:hidden">
+        <nav class="container-x flex flex-col pt-1 pb-5" aria-label="Mobile">
             @foreach ($menu as $item)
+                @php
+                    $rowClass = 'flex w-full items-center gap-3.5 py-3 text-left text-[1rem] text-navy-900 '.($item['active'] ? 'font-bold' : 'font-medium');
+                @endphp
                 @if ($item['children'])
                     <div x-data="{ open: false }">
-                        <button type="button" x-on:click="open = ! open" :aria-expanded="open.toString()"
-                                @class(['flex w-full items-center justify-between rounded-[12px] px-4 py-3 text-left text-[0.95rem] font-semibold', 'bg-teal-50 text-navy-900' => $item['active'], 'text-navy-900/80' => ! $item['active']])>
-                            {{ $item['label'] }}
-                            <x-icon name="chevron" class="size-4 transition-transform" x-bind:class="open && 'rotate-180'" />
+                        <button type="button" x-on:click="open = ! open" :aria-expanded="open.toString()" class="{{ $rowClass }}">
+                            <x-dynamic-component :component="$item['icon'] ?? 'lucide-circle'" class="size-5 shrink-0" />
+                            <span class="flex-1">{{ $item['label'] }}</span>
+                            <x-lucide-chevron-down class="size-4 shrink-0 text-muted transition-transform" x-bind:class="open && 'rotate-180'" />
                         </button>
-                        <ul x-show="open" x-collapse x-cloak class="ml-4 border-l border-line py-1 pl-3">
+                        <ul x-show="open" x-collapse x-cloak class="pb-2 pl-[2.1rem]">
                             @foreach ($item['children'] as $child)
                                 <li>
-                                    <a href="{{ $child['href'] }}" {!! $linkAttrs($child, 'menu = false; ') !!} class="block rounded-[10px] px-3 py-2.5 text-[0.9rem] text-navy-900/80 hover:bg-paper">{{ $child['label'] }}</a>
+                                    <a href="{{ $child['href'] }}" {!! $linkAttrs($child, 'menu = false; ') !!} class="flex items-center gap-2 py-2 text-[0.92rem] text-muted hover:text-navy-900">
+                                        {{ $child['label'] }}
+                                        @if ($child['external'])<x-lucide-arrow-up-right class="size-3.5 shrink-0" />@endif
+                                    </a>
                                 </li>
                             @endforeach
                         </ul>
                     </div>
                 @else
-                    <a href="{{ $item['href'] }}" {!! $linkAttrs($item) !!} @class(['rounded-[12px] px-4 py-3 text-[0.95rem] font-semibold', 'bg-teal-50 text-navy-900' => $item['active'], 'text-navy-900/80' => ! $item['active']])>{{ $item['label'] }}</a>
+                    <a href="{{ $item['href'] }}" {!! $linkAttrs($item) !!} class="{{ $rowClass }}" @if ($item['active']) aria-current="page" @endif>
+                        <x-dynamic-component :component="$item['icon'] ?? 'lucide-circle'" class="size-5 shrink-0" />
+                        <span class="flex-1">{{ $item['label'] }}</span>
+                    </a>
                 @endif
             @endforeach
 
-            <div class="mt-2 grid gap-2 border-t border-line pt-4">
-                <a href="tel:{{ config('site.contact.phone_raw') }}" class="flex items-center gap-3 px-4 py-2 text-[0.95rem] text-navy-900"><x-icon name="phone" class="size-4 text-teal-600" />{{ config('site.contact.phone') }}</a>
-                <a href="mailto:{{ config('site.contact.email') }}" class="flex items-center gap-3 px-4 py-2 text-[0.95rem] text-navy-900"><x-icon name="mail" class="size-4 text-teal-600" />{{ config('site.contact.email') }}</a>
-                <a href="{{ config('site.mf_login') }}" target="_blank" rel="noopener" class="btn-outline md:hidden"><x-icon name="login" class="size-4" /> MF Login</a>
-                <a href="{{ page_url('contact') }}" x-on:click.prevent="menu = false; $dispatch('open-enquiry')" class="btn-primary sm:hidden">Book Appointment</a>
-            </div>
+            <a href="{{ config('site.mf_login') }}" target="_blank" rel="noopener" class="flex items-center gap-3.5 py-3 text-[1rem] font-medium text-navy-900 md:hidden">
+                <x-lucide-chart-candlestick class="size-5 shrink-0" /> MF Login
+            </a>
+            <a href="tel:{{ config('site.contact.phone_raw') }}" class="flex items-center gap-3.5 py-3 text-[1rem] font-medium text-navy-900">
+                <x-lucide-phone-call class="size-5 shrink-0" /> {{ config('site.contact.phone') }}
+            </a>
+            <a href="mailto:{{ config('site.contact.email') }}" class="flex min-w-0 items-center gap-3.5 py-3 text-[1rem] font-medium text-navy-900">
+                <x-lucide-mail class="size-5 shrink-0" /> <span class="truncate">{{ config('site.contact.email') }}</span>
+            </a>
+
+            <a href="{{ page_url('contact') }}" x-on:click.prevent="menu = false; $dispatch('open-enquiry')" class="btn-primary mt-4 sm:hidden"><x-lucide-calendar-check class="size-4" /> Book Appointment</a>
         </nav>
     </div>
 </div>
+
+
 
 {{-- Desktop menu bar --}}
 <nav x-data="{ scrolled: false }" x-init="scrolled = window.scrollY > 120" x-on:scroll.window.passive="scrolled = window.scrollY > 120" :class="scrolled && 'shadow-md'"
@@ -105,7 +122,7 @@
                             ])
                             x-bind:class="open && '!text-white bg-navy-800'">
                         {{ $item['label'] }}
-                        <x-icon name="chevron" class="size-3.5 transition-transform" x-bind:class="open && 'rotate-180'" />
+                        <x-lucide-chevron-down class="size-3.5 transition-transform" x-bind:class="open && 'rotate-180'" />
                     </button>
 
                     <div x-show="open" x-cloak
@@ -122,7 +139,7 @@
                                     <a href="{{ $child['href'] }}" {!! $linkAttrs($child, 'open = false; ') !!}
                                        class="flex items-center justify-between gap-3 rounded-[12px] px-3.5 py-2.5 text-[0.9rem] font-medium text-navy-900 transition-colors hover:bg-teal-50 hover:text-teal-700">
                                         {{ $child['label'] }}
-                                        @if ($child['external'])<x-icon name="arrow-up-right" class="size-3.5 shrink-0 text-slate-brand" />@endif
+                                        @if ($child['external'])<x-lucide-arrow-up-right class="size-3.5 shrink-0 text-slate-brand" />@endif
                                     </a>
                                 </li>
                             @endforeach

@@ -15,7 +15,7 @@
              x-transition:leave="transition duration-150 ease-in" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
              class="relative max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-[28px] bg-white p-6 shadow-[var(--shadow-soft)] sm:p-8">
             <button type="button" x-on:click="hide()" aria-label="Close" class="absolute top-4 right-4 grid size-10 place-items-center rounded-[12px] border border-line text-navy-900 transition-colors hover:border-navy-900">
-                <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                <x-lucide-x class="size-4" />
             </button>
             <livewire:enquiry-form variant="modal" />
         </div>

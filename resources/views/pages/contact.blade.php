@@ -3,18 +3,18 @@
         We'd love to hear from you. Fill out the form and our team will reach out soon.
     </x-page-hero>
 
-    <section class="py-20 sm:py-24">
+    <section class="py-14 sm:py-20 lg:py-24">
         <div class="container-x grid gap-12 lg:grid-cols-12">
             <dl class="grid gap-3 self-start lg:col-span-4">
                 @foreach ([
-                    ['phone', 'Call us', config('site.contact.phone'), 'tel:'.config('site.contact.phone_raw')],
-                    ['whatsapp', 'WhatsApp', 'Chat with our team', config('site.contact.whatsapp')],
-                    ['mail', 'Email', config('site.contact.email'), 'mailto:'.config('site.contact.email')],
-                    ['pin', 'Location', config('site.contact.location'), config('site.contact.map')],
-                    ['clock', 'Working hours', config('site.contact.hours'), null],
+                    ['lucide-phone', 'Call us', config('site.contact.phone'), 'tel:'.config('site.contact.phone_raw')],
+                    ['si-whatsapp', 'WhatsApp', 'Chat with our team', config('site.contact.whatsapp')],
+                    ['lucide-mail', 'Email', config('site.contact.email'), 'mailto:'.config('site.contact.email')],
+                    ['lucide-map-pin', 'Location', config('site.contact.location'), config('site.contact.map')],
+                    ['lucide-clock', 'Working hours', config('site.contact.hours'), null],
                 ] as [$icon, $label, $value, $href])
                     <div class="reveal flex items-center gap-4 rounded-[16px] bg-paper p-4">
-                        <span class="icon-box shrink-0 bg-white"><x-icon :name="$icon" class="size-5" /></span>
+                        <span class="icon-box shrink-0 bg-white"><x-dynamic-component :component="$icon" class="size-5" /></span>
                         <div class="min-w-0">
                             <dt class="text-sm text-muted">{{ $label }}</dt>
                             <dd>

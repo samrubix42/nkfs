@@ -61,38 +61,38 @@ return [
     'vision' => "To be India's most trusted financial advisory network, recognised for ethical practices, client-first service and excellence in financial innovation.",
 
     'values' => [
-        ['icon' => 'shield', 'title' => 'Integrity', 'text' => 'Honest, transparent advice in every recommendation we make.'],
-        ['icon' => 'users', 'title' => 'Client-Centric Approach', 'text' => 'Your goals shape the plan, not products or commissions.'],
-        ['icon' => 'spark', 'title' => 'Innovation', 'text' => 'Modern tools and fresh thinking for evolving financial needs.'],
-        ['icon' => 'target', 'title' => 'Commitment', 'text' => 'Long-term relationships, with follow-through at every stage.'],
+        ['icon' => 'lucide-shield-check', 'title' => 'Integrity', 'text' => 'Honest, transparent advice in every recommendation we make.'],
+        ['icon' => 'lucide-users', 'title' => 'Client-Centric Approach', 'text' => 'Your goals shape the plan, not products or commissions.'],
+        ['icon' => 'lucide-sparkles', 'title' => 'Innovation', 'text' => 'Modern tools and fresh thinking for evolving financial needs.'],
+        ['icon' => 'lucide-target', 'title' => 'Commitment', 'text' => 'Long-term relationships, with follow-through at every stage.'],
     ],
 
     'features' => [
-        ['icon' => 'badge', 'title' => 'Expert Guidance', 'text' => 'Certified financial advisors backed by real banking experience.'],
-        ['icon' => 'layers', 'title' => 'Tailored Solutions', 'text' => 'Customised strategies built around your income, risk and goals.'],
-        ['icon' => 'shield', 'title' => 'Integrity & Transparency', 'text' => 'Clear disclosures, honest costs and no hidden agendas.'],
-        ['icon' => 'grid', 'title' => 'Comprehensive Services', 'text' => 'From personal wealth to business growth, all under one roof.'],
+        ['icon' => 'lucide-award', 'title' => 'Expert Guidance', 'text' => 'Certified financial advisors backed by real banking experience.'],
+        ['icon' => 'lucide-layers', 'title' => 'Tailored Solutions', 'text' => 'Customised strategies built around your income, risk and goals.'],
+        ['icon' => 'lucide-shield-check', 'title' => 'Integrity & Transparency', 'text' => 'Clear disclosures, honest costs and no hidden agendas.'],
+        ['icon' => 'lucide-layout-grid', 'title' => 'Comprehensive Services', 'text' => 'From personal wealth to business growth, all under one roof.'],
     ],
 
     'core_services' => [
-        ['slug' => 'business-working-capital', 'icon' => 'building', 'title' => 'Business & Working Capital Solution', 'text' => 'Banking cost optimisation, optimised lending rates, treasury and cash-flow management for growing businesses.'],
-        ['slug' => 'insurance-gyan-samadhan', 'icon' => 'umbrella', 'title' => 'Insurance Gyan & Samadhan', 'text' => 'Understand your cover, close protection gaps and resolve insurance grievances with IRDA.'],
-        ['slug' => 'banking-gyan-samadhan', 'icon' => 'bank', 'title' => 'Banking Gyan & Samadhan', 'text' => 'Reduce transaction fees and resolve banking grievances through RBI with expert representation.'],
-        ['slug' => 'mutual-fund-insurance', 'icon' => 'chart', 'title' => 'Mutual Fund & All Types Insurance', 'text' => 'Goal-based mutual fund investing with life, health and general insurance under one roof.'],
-        ['slug' => 'personal-business-loan', 'icon' => 'wallet', 'title' => 'Personal & Business Loan', 'text' => 'The right loan at the right rate, with guidance on eligibility and documentation.'],
-        ['slug' => 'car-home-loan', 'icon' => 'home', 'title' => 'Car and Home Loan', 'text' => 'Compare lenders and secure competitive rates for your home or vehicle purchase.'],
-        ['slug' => 'loan-against-securities', 'icon' => 'key', 'title' => 'Loan Against Securities', 'text' => 'Unlock liquidity against mutual funds, bonds and shares without selling your investments.'],
+        ['slug' => 'business-working-capital', 'icon' => 'lucide-building-2', 'title' => 'Business & Working Capital Solution', 'text' => 'Banking cost optimisation, optimised lending rates, treasury and cash-flow management for growing businesses.'],
+        ['slug' => 'insurance-gyan-samadhan', 'icon' => 'lucide-umbrella', 'title' => 'Insurance Gyan & Samadhan', 'text' => 'Understand your cover, close protection gaps and resolve insurance grievances with IRDA.'],
+        ['slug' => 'banking-gyan-samadhan', 'icon' => 'lucide-landmark', 'title' => 'Banking Gyan & Samadhan', 'text' => 'Reduce transaction fees and resolve banking grievances through RBI with expert representation.'],
+        ['slug' => 'mutual-fund-insurance', 'icon' => 'lucide-chart-line', 'title' => 'Mutual Fund & All Types Insurance', 'text' => 'Goal-based mutual fund investing with life, health and general insurance under one roof.'],
+        ['slug' => 'personal-business-loan', 'icon' => 'lucide-wallet', 'title' => 'Personal & Business Loan', 'text' => 'The right loan at the right rate, with guidance on eligibility and documentation.'],
+        ['slug' => 'car-home-loan', 'icon' => 'lucide-house', 'title' => 'Car and Home Loan', 'text' => 'Compare lenders and secure competitive rates for your home or vehicle purchase.'],
+        ['slug' => 'loan-against-securities', 'icon' => 'lucide-key-round', 'title' => 'Loan Against Securities', 'text' => 'Unlock liquidity against mutual funds, bonds and shares without selling your investments.'],
     ],
 
     'consultancy_services' => [
-        ['icon' => 'trend-down', 'title' => 'MSME Business Cost Optimisation', 'text' => 'Cut banking and operating costs to improve margins and liquidity.'],
-        ['icon' => 'scale', 'title' => 'MSME Regulatory Grievances with Bank', 'text' => 'Structured escalation and follow-up for unresolved banking issues.'],
-        ['icon' => 'compass', 'title' => 'Financial Planning', 'text' => 'Step-by-step, goal-based plans from budgeting to estate planning.'],
-        ['icon' => 'sun', 'title' => 'Retirement', 'text' => 'Build a dependable income for the years after work.'],
-        ['icon' => 'pie', 'title' => 'Asset Advisory', 'text' => 'Allocation across equity, debt, mutual funds and alternative assets.'],
-        ['icon' => 'rocket', 'title' => 'SME IPO Listing', 'text' => 'Guidance for SMEs preparing to raise capital through listing.'],
-        ['icon' => 'factory', 'title' => 'Factory / Office Set Up in SEZ Campus', 'text' => 'Support for setting up operations in Special Economic Zones.'],
-        ['icon' => 'scroll', 'title' => 'Estate Planning', 'text' => 'Protect and pass on your wealth smoothly to the next generation.'],
+        ['icon' => 'lucide-trending-down', 'title' => 'MSME Business Cost Optimisation', 'text' => 'Cut banking and operating costs to improve margins and liquidity.'],
+        ['icon' => 'lucide-scale', 'title' => 'MSME Regulatory Grievances with Bank', 'text' => 'Structured escalation and follow-up for unresolved banking issues.'],
+        ['icon' => 'lucide-compass', 'title' => 'Financial Planning', 'text' => 'Step-by-step, goal-based plans from budgeting to estate planning.'],
+        ['icon' => 'lucide-sun', 'title' => 'Retirement', 'text' => 'Build a dependable income for the years after work.'],
+        ['icon' => 'lucide-chart-pie', 'title' => 'Asset Advisory', 'text' => 'Allocation across equity, debt, mutual funds and alternative assets.'],
+        ['icon' => 'lucide-rocket', 'title' => 'SME IPO Listing', 'text' => 'Guidance for SMEs preparing to raise capital through listing.'],
+        ['icon' => 'lucide-factory', 'title' => 'Factory / Office Set Up in SEZ Campus', 'text' => 'Support for setting up operations in Special Economic Zones.'],
+        ['icon' => 'lucide-scroll-text', 'title' => 'Estate Planning', 'text' => 'Protect and pass on your wealth smoothly to the next generation.'],
     ],
 
     'advisory' => [
@@ -152,26 +152,27 @@ return [
      |   action         'enquiry' opens the free-counselling pop-up
      |   children       dropdown items
      |   children_from  build the dropdown from a services list in this file
+     |   icon           Blade Icons name shown in the phone menu
      */
     'menu' => [
-        ['label' => 'Home', 'route' => 'home'],
-        ['label' => 'About', 'route' => 'about', 'children' => [
+        ['label' => 'Home', 'route' => 'home', 'icon' => 'lucide-house'],
+        ['label' => 'About', 'route' => 'about', 'icon' => 'lucide-info', 'children' => [
             ['label' => 'About Us', 'route' => 'about'],
             ['label' => 'Financial Health Quiz', 'route' => 'financial-health-quiz'],
             ['label' => 'Free One Hour Consultation', 'action' => 'enquiry'],
             ['label' => 'Compatibility Check', 'route' => 'compatibility-check'],
         ]],
-        ['label' => 'Core Services', 'route' => 'services', 'children_from' => 'core_services'],
-        ['label' => 'Consultancy Services', 'route' => 'consultancy', 'children_from' => 'consultancy_services'],
-        ['label' => 'Knowledge & Workshop', 'route' => 'knowledge', 'children' => [
+        ['label' => 'Core Services', 'route' => 'services', 'icon' => 'lucide-briefcase-business', 'children_from' => 'core_services'],
+        ['label' => 'Consultancy Services', 'route' => 'consultancy', 'icon' => 'lucide-lightbulb', 'children_from' => 'consultancy_services'],
+        ['label' => 'Knowledge & Workshop', 'route' => 'knowledge', 'icon' => 'lucide-graduation-cap', 'children' => [
             ['label' => 'News', 'route' => 'knowledge', 'fragment' => 'news'],
             ['label' => 'Videos', 'url' => 'https://www.youtube.com/@nkfsfinvision'],
         ]],
-        ['label' => 'Compliance', 'route' => 'compliance', 'children' => [
+        ['label' => 'Compliance', 'route' => 'compliance', 'icon' => 'lucide-shield-check', 'children' => [
             ['label' => 'Grievance Mechanism', 'route' => 'compliance', 'fragment' => 'grievance'],
             ['label' => 'Terms and Conditions', 'route' => 'compliance', 'fragment' => 'disclosures'],
         ]],
-        ['label' => 'Partner with Us', 'route' => 'partner'],
+        ['label' => 'Partner with Us', 'route' => 'partner', 'icon' => 'lucide-handshake'],
     ],
 
 ];

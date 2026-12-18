@@ -1,18 +1,18 @@
 <footer class="bg-paper text-muted">
-    <div class="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
-        <div class="lg:col-span-4">
+    <div class="container-x grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:py-16 lg:grid-cols-12 lg:gap-12">
+        <div class="col-span-2 lg:col-span-4">
             <x-logo class="h-16" />
             <p class="mt-6 max-w-sm text-[0.95rem] leading-relaxed">{{ config('site.name') }} is a part of {{ config('site.legal_name') }}, bringing over {{ config('site.experience_years') }} years of experience in banking, investments and insurance.</p>
             <div class="mt-6 flex gap-2">
                 @foreach (config('site.social') as $network => $url)
                     <a href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ ucfirst($network) }}" class="grid size-10 place-items-center rounded-[12px] border border-line bg-white text-navy-900 transition-colors hover:border-navy-900 hover:bg-navy-900 hover:text-white">
-                        <x-icon :name="$network" class="size-4" />
+                        <x-dynamic-component :component="'si-'.$network" class="size-4" />
                     </a>
                 @endforeach
             </div>
         </div>
 
-        <div class="lg:col-span-2">
+        <div class="col-span-1 lg:col-span-2">
             <h3 class="text-[1.2rem] font-bold text-navy-900">Company</h3>
             <ul class="mt-4 space-y-2.5 text-sm">
                 @foreach (site_menu() as $item)
@@ -22,7 +22,7 @@
             </ul>
         </div>
 
-        <div class="lg:col-span-3">
+        <div class="col-span-1 lg:col-span-3">
             <h3 class="text-[1.2rem] font-bold text-navy-900">Core Services</h3>
             <ul class="mt-4 space-y-2.5 text-sm">
                 @foreach (array_slice(config('site.core_services'), 0, 6) as $service)
@@ -31,13 +31,13 @@
             </ul>
         </div>
 
-        <div class="lg:col-span-3">
+        <div class="col-span-2 lg:col-span-3">
             <h3 class="text-[1.2rem] font-bold text-navy-900">Customer Care</h3>
             <ul class="mt-4 space-y-3.5 text-sm">
-                <li class="flex gap-3"><x-icon name="phone" class="mt-1 size-4 shrink-0 text-teal-600" /><a href="tel:{{ config('site.contact.phone_raw') }}" class="hover:text-navy-900">{{ config('site.contact.phone') }}</a></li>
-                <li class="flex gap-3"><x-icon name="mail" class="mt-1 size-4 shrink-0 text-teal-600" /><a href="mailto:{{ config('site.contact.email') }}" class="break-all hover:text-navy-900">{{ config('site.contact.email') }}</a></li>
-                <li class="flex gap-3"><x-icon name="pin" class="mt-1 size-4 shrink-0 text-teal-600" /><a href="{{ config('site.contact.map') }}" target="_blank" rel="noopener" class="hover:text-navy-900">{{ config('site.contact.location') }}</a></li>
-                <li class="flex gap-3"><x-icon name="clock" class="mt-1 size-4 shrink-0 text-teal-600" />{{ config('site.contact.hours') }}</li>
+                <li class="flex gap-3"><x-lucide-phone class="mt-1 size-4 shrink-0 text-teal-600" /><a href="tel:{{ config('site.contact.phone_raw') }}" class="hover:text-navy-900">{{ config('site.contact.phone') }}</a></li>
+                <li class="flex gap-3"><x-lucide-mail class="mt-1 size-4 shrink-0 text-teal-600" /><a href="mailto:{{ config('site.contact.email') }}" class="break-all hover:text-navy-900">{{ config('site.contact.email') }}</a></li>
+                <li class="flex gap-3"><x-lucide-map-pin class="mt-1 size-4 shrink-0 text-teal-600" /><a href="{{ config('site.contact.map') }}" target="_blank" rel="noopener" class="hover:text-navy-900">{{ config('site.contact.location') }}</a></li>
+                <li class="flex gap-3"><x-lucide-clock class="mt-1 size-4 shrink-0 text-teal-600" />{{ config('site.contact.hours') }}</li>
             </ul>
         </div>
     </div>

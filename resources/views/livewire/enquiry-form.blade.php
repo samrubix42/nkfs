@@ -1,16 +1,16 @@
-@php $profileIcons = ['wallet', 'building', 'badge', 'users']; @endphp
+@php $profileIcons = ['lucide-wallet', 'lucide-building-2', 'lucide-award', 'lucide-users']; @endphp
 <div id="enquiry" class="scroll-mt-32">
     <div class="flex items-start justify-between gap-6 border-b border-line pb-6">
         <div>
             <h2 class="text-[1.5rem] leading-tight font-bold text-navy-900">{{ $title }}</h2>
             <p class="mt-1.5 text-[0.95rem] text-muted">{{ $subtitle }}</p>
         </div>
-        <span class="hidden shrink-0 items-center gap-1.5 rounded-[10px] bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-700 sm:inline-flex"><x-icon name="clock" class="size-3.5" /> 1 min</span>
+        <span class="hidden shrink-0 items-center gap-1.5 rounded-[10px] bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-700 sm:inline-flex"><x-lucide-clock class="size-3.5" /> 1 min</span>
     </div>
 
     @if ($sent)
         <div class="py-12 text-center" role="status">
-            <span class="mx-auto grid size-14 place-items-center rounded-[16px] bg-teal-500 text-white"><x-icon name="check" class="size-7" /></span>
+            <span class="mx-auto grid size-14 place-items-center rounded-[16px] bg-teal-500 text-white"><x-lucide-check class="size-7" /></span>
             <h3 class="mt-5 text-[1.5rem] font-bold text-navy-900">Enquiry received</h3>
             <p class="mx-auto mt-2 max-w-sm text-[0.95rem] text-muted">Thank you! An advisor will call you back within one working day.</p>
             <button type="button" wire:click="startOver" class="btn-outline mt-7">Send another enquiry</button>
@@ -19,7 +19,7 @@
         <form wire:submit="submit" novalidate>
             @if ($errors->any())
                 <div class="mt-6 flex items-start gap-3 rounded-[16px] border border-red-200 bg-red-50 p-4 text-[0.95rem] text-red-700" role="alert">
-                    <x-icon name="alert" class="mt-0.5 size-5 shrink-0" /> Please check the highlighted fields and try again.
+                    <x-lucide-triangle-alert class="mt-0.5 size-5 shrink-0" /> Please check the highlighted fields and try again.
                 </div>
             @endif
 
@@ -38,7 +38,7 @@
                     <div>
                         <label for="ef-email" class="label">Email address <span class="text-red-500">*</span></label>
                         <div class="relative">
-                            <x-icon name="mail" class="field-icon" />
+                            <x-lucide-mail class="field-icon" />
                             <input id="ef-email" type="email" wire:model.blur="email" autocomplete="email" placeholder="you@example.com" @class(['field pl-11', 'field-error' => $errors->has('email')]) @error('email') aria-invalid="true" @enderror>
                         </div>
                         @error('email')<p class="field-msg">{{ $message }}</p>@enderror
@@ -60,7 +60,7 @@
                     @foreach (config('site.profiles') as $option)
                         <label class="choice" wire:key="profile-{{ $loop->index }}">
                             <input type="radio" wire:model.live="profile" value="{{ $option }}" class="sr-only">
-                            <x-icon :name="$profileIcons[$loop->index] ?? 'users'" class="size-5 text-teal-600" />
+                            <x-dynamic-component :component="$profileIcons[$loop->index] ?? 'lucide-users'" class="size-5 text-teal-600" />
                             <span class="text-sm leading-snug font-semibold text-navy-900">{{ \Illuminate\Support\Str::before($option, ' (') }}</span>
                         </label>
                     @endforeach
@@ -69,7 +69,7 @@
                 <div class="mt-5">
                     <label for="ef-location" class="label">Current location</label>
                     <div class="relative">
-                        <x-icon name="pin" class="field-icon" />
+                        <x-lucide-map-pin class="field-icon" />
                         <input id="ef-location" wire:model.blur="location" autocomplete="address-level2" placeholder="City, e.g. Kolkata" class="field pl-11">
                     </div>
                 </div>
@@ -84,9 +84,9 @@
             </fieldset>
 
             <div class="mt-8 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-                <p class="flex items-center gap-2 text-sm text-muted"><x-icon name="shield" class="size-4 shrink-0 text-teal-600" /> Your details stay confidential and are never shared.</p>
+                <p class="flex items-center gap-2 text-sm text-muted"><x-lucide-shield-check class="size-4 shrink-0 text-teal-600" /> Your details stay confidential and are never shared.</p>
                 <button type="submit" wire:loading.attr="disabled" wire:target="submit" class="btn-primary shrink-0 px-8 py-3.5 disabled:opacity-70">
-                    <span wire:loading.remove wire:target="submit" class="inline-flex items-center gap-2">Submit Enquiry <x-icon name="arrow" class="size-4" /></span>
+                    <span wire:loading.remove wire:target="submit" class="inline-flex items-center gap-2">Submit Enquiry <x-lucide-arrow-right class="size-4" /></span>
                     <span wire:loading wire:target="submit">Sending...</span>
                 </button>
             </div>

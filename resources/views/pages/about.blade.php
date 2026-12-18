@@ -3,7 +3,7 @@
         {{ config('site.name') }} is a part of {{ config('site.legal_name') }}. We guide clients with expertise built on real-world banking experience, not just numbers.
     </x-page-hero>
 
-    <section class="py-20 sm:py-24">
+    <section class="py-14 sm:py-20 lg:py-24">
         <div class="container-x grid gap-14 lg:grid-cols-12">
             <div class="lg:col-span-7">
                 <x-section-heading eyebrow="Our philosophy" :title="config('site.philosophy')" />
@@ -35,13 +35,13 @@
         </div>
     </section>
 
-    <section class="bg-paper py-20 sm:py-24">
+    <section class="bg-paper py-14 sm:py-20 lg:py-24">
         <div class="container-x">
             <x-section-heading eyebrow="Core values" title="What we stand for" />
             <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach (config('site.values') as $value)
                     <div class="reveal tile p-8">
-                        <span class="icon-box"><x-icon :name="$value['icon']" class="size-6" /></span>
+                        <span class="icon-box"><x-dynamic-component :component="$value['icon']" class="size-6" /></span>
                         <h3 class="mt-6 t-h3 font-semibold text-navy-900">{{ $value['title'] }}</h3>
                         <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">{{ $value['text'] }}</p>
                     </div>
@@ -50,13 +50,13 @@
         </div>
     </section>
 
-    <section class="py-20 sm:py-24">
+    <section class="py-14 sm:py-20 lg:py-24">
         <div class="container-x">
             <x-section-heading eyebrow="Registrations" title="Regulated, certified, accountable" />
             <ul class="mt-10 grid gap-4 md:grid-cols-3">
                 @foreach (config('site.registrations') as $registration)
                     <li class="reveal tile flex items-center gap-4">
-                        <span class="icon-box shrink-0"><x-icon name="badge" class="size-6" /></span><span class="font-semibold text-navy-900">{{ $registration }}</span>
+                        <span class="icon-box shrink-0"><x-lucide-award class="size-6" /></span><span class="font-semibold text-navy-900">{{ $registration }}</span>
                     </li>
                 @endforeach
             </ul>
