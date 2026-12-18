@@ -50,33 +50,34 @@
             <a href="{{ page_url('contact') }}" x-on:click.prevent="menu = false; $dispatch('open-enquiry')" class="btn-primary hidden !px-5 !py-2.5 whitespace-nowrap sm:inline-flex">Book Appointment</a>
 
             <button type="button" x-on:click="menu = ! menu" :aria-expanded="menu.toString()" aria-controls="mobile-menu" :aria-label="menu ? 'Close menu' : 'Open menu'"
-                    class="relative -mr-2 grid size-11 place-items-center text-navy-900 xl:hidden">
-                <x-lucide-align-right class="size-6 transition duration-200" x-bind:class="menu && 'scale-50 opacity-0'" />
-                <x-lucide-x class="absolute size-6 scale-50 opacity-0 transition duration-200" x-bind:class="menu && '!scale-100 !opacity-100'" />
+                    class="relative grid size-11 place-items-center rounded-[14px] border border-line text-navy-900 transition-colors hover:border-navy-900 xl:hidden">
+                <x-lucide-align-right class="size-5 transition duration-200" x-bind:class="menu && 'scale-50 opacity-0'" />
+                <x-lucide-x class="absolute size-5 scale-50 opacity-0 transition duration-200" x-bind:class="menu && '!scale-100 !opacity-100'" />
             </button>
         </div>
     </div>
 
-    {{-- Mobile / tablet menu: plain icon + text rows, no borders or boxes --}}
-    <div id="mobile-menu" x-show="menu" x-collapse x-cloak class="max-h-[calc(100dvh-5rem)] overflow-y-auto bg-white xl:hidden">
-        <nav class="container-x flex flex-col pt-1 pb-5" aria-label="Mobile">
+    {{-- Mobile / tablet menu --}}
+    <div id="mobile-menu" x-show="menu" x-collapse x-cloak class="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-line bg-white xl:hidden">
+        <nav class="container-x flex flex-col gap-1 py-3" aria-label="Mobile">
             @foreach ($menu as $item)
                 @php
-                    $rowClass = 'flex w-full items-center gap-3.5 py-3 text-left text-[1rem] text-navy-900 '.($item['active'] ? 'font-bold' : 'font-medium');
+                    $rowClass = 'flex w-full items-center gap-3 rounded-[14px] px-2.5 py-2 text-left text-[0.95rem] font-semibold transition-colors '.($item['active'] ? 'bg-paper text-navy-900' : 'text-navy-900/85 hover:bg-paper');
+                    $iconClass = 'grid size-9 shrink-0 place-items-center text-current';
                 @endphp
                 @if ($item['children'])
                     <div x-data="{ open: false }">
                         <button type="button" x-on:click="open = ! open" :aria-expanded="open.toString()" class="{{ $rowClass }}">
-                            <x-dynamic-component :component="$item['icon'] ?? 'lucide-circle'" class="size-5 shrink-0" />
+                            <span class="{{ $iconClass }}"><x-dynamic-component :component="$item['icon'] ?? 'lucide-circle'" class="size-[18px]" /></span>
                             <span class="flex-1">{{ $item['label'] }}</span>
-                            <x-lucide-chevron-down class="size-4 shrink-0 text-muted transition-transform" x-bind:class="open && 'rotate-180'" />
+                            <x-lucide-chevron-down class="size-4 text-slate-brand transition-transform" x-bind:class="open && 'rotate-180'" />
                         </button>
-                        <ul x-show="open" x-collapse x-cloak class="pb-2 pl-[2.1rem]">
+                        <ul x-show="open" x-collapse x-cloak class="mt-1 mb-2 ml-[1.85rem] border-l border-line pl-4">
                             @foreach ($item['children'] as $child)
                                 <li>
-                                    <a href="{{ $child['href'] }}" {!! $linkAttrs($child, 'menu = false; ') !!} class="flex items-center gap-2 py-2 text-[0.92rem] text-muted hover:text-navy-900">
+                                    <a href="{{ $child['href'] }}" {!! $linkAttrs($child, 'menu = false; ') !!} class="flex items-center justify-between gap-2 rounded-[10px] px-3 py-2.5 text-[0.9rem] text-navy-900/80 hover:bg-paper">
                                         {{ $child['label'] }}
-                                        @if ($child['external'])<x-lucide-arrow-up-right class="size-3.5 shrink-0" />@endif
+                                        @if ($child['external'])<x-lucide-arrow-up-right class="size-3.5 shrink-0 text-slate-brand" />@endif
                                     </a>
                                 </li>
                             @endforeach
@@ -84,26 +85,30 @@
                     </div>
                 @else
                     <a href="{{ $item['href'] }}" {!! $linkAttrs($item) !!} class="{{ $rowClass }}" @if ($item['active']) aria-current="page" @endif>
-                        <x-dynamic-component :component="$item['icon'] ?? 'lucide-circle'" class="size-5 shrink-0" />
+                        <span class="{{ $iconClass }}"><x-dynamic-component :component="$item['icon'] ?? 'lucide-circle'" class="size-[18px]" /></span>
                         <span class="flex-1">{{ $item['label'] }}</span>
                     </a>
                 @endif
             @endforeach
 
-            <a href="{{ config('site.mf_login') }}" target="_blank" rel="noopener" class="flex items-center gap-3.5 py-3 text-[1rem] font-medium text-navy-900 md:hidden">
-                <x-lucide-chart-candlestick class="size-5 shrink-0" /> MF Login
-            </a>
-            <a href="tel:{{ config('site.contact.phone_raw') }}" class="flex items-center gap-3.5 py-3 text-[1rem] font-medium text-navy-900">
-                <x-lucide-phone-call class="size-5 shrink-0" /> {{ config('site.contact.phone') }}
-            </a>
-            <a href="mailto:{{ config('site.contact.email') }}" class="flex min-w-0 items-center gap-3.5 py-3 text-[1rem] font-medium text-navy-900">
-                <x-lucide-mail class="size-5 shrink-0" /> <span class="truncate">{{ config('site.contact.email') }}</span>
-            </a>
-
-            <a href="{{ page_url('contact') }}" x-on:click.prevent="menu = false; $dispatch('open-enquiry')" class="btn-primary mt-4 sm:hidden"><x-lucide-calendar-check class="size-4" /> Book Appointment</a>
+            <div class="mt-3 grid gap-2 border-t border-line pt-4">
+                <a href="tel:{{ config('site.contact.phone_raw') }}" class="flex items-center gap-3 rounded-[14px] bg-paper px-3 py-2.5">
+                    <span class="grid size-9 shrink-0 place-items-center text-navy-900"><x-lucide-phone-call class="size-[18px]" /></span>
+                    <span class="leading-tight"><span class="block text-xs text-muted">Call us</span><span class="block text-[0.95rem] font-semibold text-navy-900">{{ config('site.contact.phone') }}</span></span>
+                </a>
+                <a href="mailto:{{ config('site.contact.email') }}" class="flex items-center gap-3 rounded-[14px] bg-paper px-3 py-2.5">
+                    <span class="grid size-9 shrink-0 place-items-center text-navy-900"><x-lucide-mail class="size-[18px]" /></span>
+                    <span class="min-w-0 leading-tight"><span class="block text-xs text-muted">Email us</span><span class="block truncate text-[0.95rem] font-semibold text-navy-900">{{ config('site.contact.email') }}</span></span>
+                </a>
+                <div class="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-1">
+                    <a href="{{ config('site.mf_login') }}" target="_blank" rel="noopener" class="btn-outline !px-3 md:hidden"><x-lucide-chart-candlestick class="size-4" /> MF Login</a>
+                    <a href="{{ page_url('contact') }}" x-on:click.prevent="menu = false; $dispatch('open-enquiry')" class="btn-primary !px-3 sm:hidden"><x-lucide-calendar-check class="size-4" /> Book Now</a>
+                </div>
+            </div>
         </nav>
     </div>
 </div>
+
 
 
 
