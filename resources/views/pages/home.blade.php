@@ -27,7 +27,7 @@
                     @php $slide = 'relative flex h-[420px] w-full shrink-0 snap-start snap-always flex-col overflow-hidden rounded-[24px] sm:h-[460px]'; @endphp
 
                     <a href="{{ page_url('contact') }}" class="{{ $slide }} group justify-end" aria-roledescription="slide" aria-label="1 of 5">
-                        <img src="{{ asset('images/advisor.webp') }}" alt="" width="1200" height="720" class="absolute inset-0 size-full object-cover object-[30%_center]">
+                        <img src="{{ asset('images/advisor.webp') }}" alt="" width="1200" height="720" class="absolute inset-0 size-full object-cover object-[45%_20%]">
                         <div class="relative m-3 rounded-[18px] bg-navy-900 p-5 text-white">
                             <span class="kicker text-teal-400">Free consultation</span>
                             <p class="mt-2 font-display t-h3 font-semibold">One hour with an ex-banker, on us.</p>
@@ -50,7 +50,7 @@
                     </a>
 
                     <a href="{{ page_url('about') }}" class="{{ $slide }} group justify-end" aria-roledescription="slide" aria-label="3 of 5">
-                        <img src="{{ asset('images/team.webp') }}" alt="" width="480" height="600" loading="lazy" class="absolute inset-0 size-full object-cover">
+                        <img src="{{ asset('images/team.webp') }}" alt="" width="640" height="800" loading="lazy" class="absolute inset-0 size-full object-cover object-[50%_20%]">
                         <div class="relative m-3 rounded-[18px] bg-white p-5">
                             <p class="font-display t-stat font-bold text-navy-900">{{ config('site.experience_years') }}+ <span class="text-lg font-semibold text-muted">years</span></p>
                             <p class="mt-1 text-[0.95rem] text-muted">AMFI registered MFD (ARN-280175) and IRDA registered financial consultant.</p>
@@ -114,7 +114,7 @@
 
             <div class="mt-12 grid gap-5 lg:grid-cols-2">
                 <article class="reveal panel flex flex-col overflow-hidden">
-                    <img src="{{ asset('images/wealth.webp') }}" alt="Advisors reviewing portfolio charts with a client" width="888" height="519" loading="lazy" class="aspect-[16/8] w-full object-cover">
+                    <img src="{{ asset('images/wealth.webp') }}" alt="Advisors reviewing portfolio charts with a client" width="888" height="519" loading="lazy" class="aspect-[16/8] w-full object-cover object-[50%_30%]">
                     <div class="flex flex-1 flex-col p-7 sm:p-9">
                         <span class="kicker">Wealth management</span>
                         <h3 class="mt-3 text-[1.75rem] leading-tight font-bold text-navy-900">Empowering Your Financial Future</h3>
