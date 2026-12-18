@@ -10,11 +10,11 @@
                     <li id="{{ $service['slug'] }}" class="reveal tile grid scroll-mt-28 gap-4 md:grid-cols-12 md:items-center md:gap-8">
                         <span class="font-display text-sm font-semibold text-teal-600 md:col-span-1">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                         <div class="flex items-center gap-4 md:col-span-4">
-                            <span class="icon-box shrink-0"><x-dynamic-component :component="$service['icon']" class="size-6" /></span>
+                            <span class="icon-box shrink-0"><x-ri :name="$service['icon']" class="size-6" /></span>
                             <h2 class="t-h3 font-semibold text-navy-900">{{ $service['title'] }}</h2>
                         </div>
                         <p class="leading-relaxed text-muted md:col-span-5">{{ $service['text'] }}</p>
-                        <a href="{{ page_url('contact') }}" class="link-arrow md:col-span-2 md:justify-end">Enquire <x-lucide-arrow-right class="size-4" /></a>
+                        <a href="{{ page_url('contact') }}" class="link-arrow md:col-span-2 md:justify-end">Enquire <x-ri name="lucide-arrow-right" class="size-4" /></a>
                     </li>
                 @endforeach
             </ol>
@@ -28,7 +28,7 @@
                 <h2 class="mt-3 text-[1.75rem] leading-tight font-bold text-navy-900">Banking cost optimisation for working capital</h2>
                 <ul class="mt-8 grid gap-3 sm:grid-cols-2">
                     @foreach (['Transaction fee reduction', 'Optimised lending rates', 'Treasury & cash-flow management', 'Digital banking solutions'] as $item)
-                        <li class="flex items-center gap-3 text-[0.95rem] font-semibold text-navy-900"><x-lucide-check class="size-5 text-teal-600" />{{ $item }}</li>
+                        <li class="flex items-center gap-3 text-[0.95rem] font-semibold text-navy-900"><x-ri name="lucide-check" class="size-5 text-teal-600" />{{ $item }}</li>
                     @endforeach
                 </ul>
                 <dl class="mt-8 grid grid-cols-3 divide-x divide-line border-t border-line pt-6">
@@ -42,12 +42,12 @@
                 <h2 class="mt-3 text-[1.75rem] leading-tight font-bold">Banking grievance management with RBI &amp; IRDA</h2>
                 <ul class="mt-8 grid gap-3 sm:grid-cols-2">
                     @foreach (['RBI grievance management', 'IRDA grievance management', 'Expert representation & follow-up', 'Timely resolution'] as $item)
-                        <li class="flex items-center gap-3 text-[0.95rem] font-semibold"><x-lucide-check class="size-5 text-teal-400" />{{ $item }}</li>
+                        <li class="flex items-center gap-3 text-[0.95rem] font-semibold"><x-ri name="lucide-check" class="size-5 text-teal-400" />{{ $item }}</li>
                     @endforeach
                 </ul>
                 <dl class="mt-8 grid grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-6">
                     @foreach (['Compliance assurance', 'Expert advocacy', 'Stress-free process'] as $benefit)
-                        <div class="px-3 first:pl-0"><dt><x-lucide-shield-check class="size-6 text-teal-400" /></dt><dd class="mt-2 text-sm font-semibold">{{ $benefit }}</dd></div>
+                        <div class="px-3 first:pl-0"><dt><x-ri name="lucide-shield-check" class="size-6 text-teal-400" /></dt><dd class="mt-2 text-sm font-semibold">{{ $benefit }}</dd></div>
                     @endforeach
                 </dl>
             </div>

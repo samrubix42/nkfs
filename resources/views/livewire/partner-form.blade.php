@@ -6,7 +6,7 @@
 
     @if ($sent)
         <div class="py-12 text-center" role="status">
-            <span class="mx-auto grid size-14 place-items-center rounded-[16px] bg-teal-500 text-white"><x-lucide-check class="size-7" /></span>
+            <span class="mx-auto grid size-14 place-items-center rounded-[16px] bg-teal-500 text-white"><x-ri name="lucide-check" class="size-7" /></span>
             <h3 class="mt-5 text-[1.5rem] font-bold text-navy-900">Request received</h3>
             <p class="mx-auto mt-2 max-w-sm text-[0.95rem] text-muted">Thanks for your interest in partnering with us. We will be in touch soon.</p>
             <button type="button" wire:click="startOver" class="btn-outline mt-7">Send another request</button>
@@ -14,7 +14,7 @@
     @else
         <form wire:submit="submit" novalidate>
             @if ($errors->any())
-                <div class="mt-6 flex items-start gap-3 rounded-[16px] border border-red-200 bg-red-50 p-4 text-[0.95rem] text-red-700" role="alert"><x-lucide-triangle-alert class="mt-0.5 size-5 shrink-0" /> Please check the highlighted fields and try again.</div>
+                <div class="mt-6 flex items-start gap-3 rounded-[16px] border border-red-200 bg-red-50 p-4 text-[0.95rem] text-red-700" role="alert"><x-ri name="lucide-triangle-alert" class="mt-0.5 size-5 shrink-0" /> Please check the highlighted fields and try again.</div>
             @endif
 
             <div class="mt-7 grid gap-5 sm:grid-cols-2">
@@ -25,7 +25,7 @@
                 </div>
                 <div>
                     <label for="pf-email" class="label">Email address <span class="text-red-500">*</span></label>
-                    <div class="relative"><x-lucide-mail class="field-icon" /><input id="pf-email" type="email" wire:model.blur="email" autocomplete="email" placeholder="you@example.com" @class(['field pl-11', 'field-error' => $errors->has('email')])></div>
+                    <div class="relative"><x-ri name="lucide-mail" class="field-icon" /><input id="pf-email" type="email" wire:model.blur="email" autocomplete="email" placeholder="you@example.com" @class(['field pl-11', 'field-error' => $errors->has('email')])></div>
                     @error('email')<p class="field-msg">{{ $message }}</p>@enderror
                 </div>
                 <div>
@@ -38,7 +38,7 @@
                 </div>
                 <div class="sm:col-span-2">
                     <label for="pf-company" class="label">Company / brand name</label>
-                    <div class="relative"><x-lucide-building-2 class="field-icon" /><input id="pf-company" wire:model.blur="company" autocomplete="organization" placeholder="Optional" class="field pl-11"></div>
+                    <div class="relative"><x-ri name="lucide-building-2" class="field-icon" /><input id="pf-company" wire:model.blur="company" autocomplete="organization" placeholder="Optional" class="field pl-11"></div>
                 </div>
                 <div class="sm:col-span-2">
                     <label for="pf-message" class="label">Message</label>
@@ -47,9 +47,9 @@
             </div>
 
             <div class="mt-8 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-                <p class="flex items-center gap-2 text-sm text-muted"><x-lucide-shield-check class="size-4 shrink-0 text-teal-600" /> Your details stay confidential.</p>
+                <p class="flex items-center gap-2 text-sm text-muted"><x-ri name="lucide-shield-check" class="size-4 shrink-0 text-teal-600" /> Your details stay confidential.</p>
                 <button type="submit" wire:loading.attr="disabled" wire:target="submit" class="btn-primary shrink-0 px-8 py-3.5 disabled:opacity-70">
-                    <span wire:loading.remove wire:target="submit" class="inline-flex items-center gap-2">Send Request <x-lucide-arrow-right class="size-4" /></span>
+                    <span wire:loading.remove wire:target="submit" class="inline-flex items-center gap-2">Send Request <x-ri name="lucide-arrow-right" class="size-4" /></span>
                     <span wire:loading wire:target="submit">Sending...</span>
                 </button>
             </div>

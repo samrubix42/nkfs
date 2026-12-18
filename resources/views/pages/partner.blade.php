@@ -13,7 +13,7 @@
                         ['lucide-layout-grid', 'Wide product range', 'Mutual funds, insurance, loans and consultancy to offer your network.'],
                         ['lucide-users', 'Dedicated support', 'Backed by a team with 15+ years of banking experience.'],
                     ] as [$icon, $heading, $body])
-                        <li class="reveal tile flex gap-4"><span class="icon-box shrink-0"><x-dynamic-component :component="$icon" class="size-6" /></span><div><h3 class="t-h3 font-semibold text-navy-900">{{ $heading }}</h3><p class="mt-1 text-[0.95rem] text-muted">{{ $body }}</p></div></li>
+                        <li class="reveal tile flex gap-4"><span class="icon-box shrink-0"><x-ri :name="$icon" class="size-6" /></span><div><h3 class="t-h3 font-semibold text-navy-900">{{ $heading }}</h3><p class="mt-1 text-[0.95rem] text-muted">{{ $body }}</p></div></li>
                     @endforeach
                 </ul>
             </div>

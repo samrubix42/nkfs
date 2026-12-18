@@ -1,7 +1,7 @@
 <div>
     @if ($sent)
         <div class="py-6 text-center" role="status">
-            <span class="mx-auto grid size-14 place-items-center rounded-[16px] bg-teal-500 text-white"><x-lucide-check class="size-7" /></span>
+            <span class="mx-auto grid size-14 place-items-center rounded-[16px] bg-teal-500 text-white"><x-ri name="lucide-check" class="size-7" /></span>
             <h2 class="mt-5 text-[1.5rem] font-bold text-navy-900">Enquiry received</h2>
             <p class="mx-auto mt-2 max-w-xs text-[0.95rem] text-muted">Thank you! An advisor will call you back within one working day.</p>
             <button type="button" x-on:click="$dispatch('close-enquiry')" wire:click="startOver" class="btn-dark mt-7">Done</button>
@@ -50,10 +50,10 @@
                 <textarea id="mf-message" wire:model="message" rows="3" maxlength="2000" placeholder="SIP, insurance review, business loan..." class="field h-auto resize-none py-3 leading-relaxed"></textarea>
             </div>
             <button type="submit" wire:loading.attr="disabled" wire:target="submit" class="btn-primary mt-1 w-full py-3.5 disabled:opacity-70">
-                <span wire:loading.remove wire:target="submit" class="inline-flex items-center gap-2">Request a Call Back <x-lucide-arrow-right class="size-4" /></span>
+                <span wire:loading.remove wire:target="submit" class="inline-flex items-center gap-2">Request a Call Back <x-ri name="lucide-arrow-right" class="size-4" /></span>
                 <span wire:loading wire:target="submit">Sending...</span>
             </button>
-            <p class="flex items-center justify-center gap-2 text-xs text-muted"><x-lucide-shield-check class="size-3.5 text-teal-600" /> Your details stay confidential.</p>
+            <p class="flex items-center justify-center gap-2 text-xs text-muted"><x-ri name="lucide-shield-check" class="size-3.5 text-teal-600" /> Your details stay confidential.</p>
         </form>
     @endif
 </div>

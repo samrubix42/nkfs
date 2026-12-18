@@ -107,3 +107,9 @@ input[type='range'] { width: 100%; cursor: pointer; accent-color: var(--color-te
 }
 
 [x-cloak] { display: none !important; }
+
+/* Remix Icon (CDN font): glyph scales to the element's box, so size-* utilities keep working */
+@layer components {
+    .icon { display: inline-block; flex-shrink: 0; width: 1em; height: 1em; line-height: 1; font-style: normal; container-type: size; }
+    .icon::before { display: block; font-size: 100cqh; line-height: 1; text-align: center; }
+}

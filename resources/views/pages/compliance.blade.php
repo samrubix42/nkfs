@@ -10,7 +10,7 @@
                     <h2 class="t-h3 font-bold">Registrations</h2>
                     <ul class="mt-5 divide-y divide-white/15 text-[0.95rem] text-white/85">
                         @foreach (config('site.registrations') as $registration)
-                            <li class="flex gap-3 py-3"><x-lucide-award class="size-5 shrink-0 text-teal-400" />{{ $registration }}</li>
+                            <li class="flex gap-3 py-3"><x-ri name="lucide-award" class="size-5 shrink-0 text-teal-400" />{{ $registration }}</li>
                         @endforeach
                     </ul>
                     <p class="mt-4 border-t border-white/15 pt-5 text-sm text-white/60">Category: {{ config('site.categories') }}</p>
@@ -37,7 +37,7 @@
                     <h2 class="text-[1.5rem] font-bold text-navy-900">Investor disclosures</h2>
                     <ul class="mt-5 space-y-3 text-[0.95rem] leading-relaxed text-navy-900/80">
                         @foreach (config('site.advisory.disclosures') as $item)
-                            <li class="flex gap-3"><x-lucide-triangle-alert class="mt-0.5 size-5 shrink-0 text-amber-600" />{{ $item }}</li>
+                            <li class="flex gap-3"><x-ri name="lucide-triangle-alert" class="mt-0.5 size-5 shrink-0 text-amber-600" />{{ $item }}</li>
                         @endforeach
                     </ul>
                 </article>

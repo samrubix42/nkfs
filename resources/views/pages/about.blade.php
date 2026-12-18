@@ -41,7 +41,7 @@
             <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach (config('site.values') as $value)
                     <div class="reveal tile p-8">
-                        <span class="icon-box"><x-dynamic-component :component="$value['icon']" class="size-6" /></span>
+                        <span class="icon-box"><x-ri :name="$value['icon']" class="size-6" /></span>
                         <h3 class="mt-6 t-h3 font-semibold text-navy-900">{{ $value['title'] }}</h3>
                         <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">{{ $value['text'] }}</p>
                     </div>
@@ -56,7 +56,7 @@
             <ul class="mt-10 grid gap-4 md:grid-cols-3">
                 @foreach (config('site.registrations') as $registration)
                     <li class="reveal tile flex items-center gap-4">
-                        <span class="icon-box shrink-0"><x-lucide-award class="size-6" /></span><span class="font-semibold text-navy-900">{{ $registration }}</span>
+                        <span class="icon-box shrink-0"><x-ri name="lucide-award" class="size-6" /></span><span class="font-semibold text-navy-900">{{ $registration }}</span>
                     </li>
                 @endforeach
             </ul>

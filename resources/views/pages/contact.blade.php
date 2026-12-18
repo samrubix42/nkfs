@@ -14,7 +14,7 @@
                     ['lucide-clock', 'Working hours', config('site.contact.hours'), null],
                 ] as [$icon, $label, $value, $href])
                     <div class="reveal flex items-center gap-4 rounded-[16px] bg-paper p-4">
-                        <span class="icon-box shrink-0 bg-white"><x-dynamic-component :component="$icon" class="size-5" /></span>
+                        <span class="icon-box shrink-0 bg-white"><x-ri :name="$icon" class="size-5" /></span>
                         <div class="min-w-0">
                             <dt class="text-sm text-muted">{{ $label }}</dt>
                             <dd>

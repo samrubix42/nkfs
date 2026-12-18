@@ -6,8 +6,8 @@
                 <p class="mt-3 t-lead text-white/75">Book a free one-hour consultation. No obligation, just clear and honest advice.</p>
             </div>
             <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-                <a href="{{ page_url('contact') }}" x-on:click.prevent="$dispatch('open-enquiry')" class="btn-primary">Book Free Counselling <x-lucide-arrow-right class="size-4" /></a>
-                <a href="tel:{{ config('site.contact.phone_raw') }}" class="btn-line-light"><x-lucide-phone class="size-4" /> {{ config('site.contact.phone') }}</a>
+                <a href="{{ page_url('contact') }}" x-on:click.prevent="$dispatch('open-enquiry')" class="btn-primary">Book Free Counselling <x-ri name="lucide-arrow-right" class="size-4" /></a>
+                <a href="tel:{{ config('site.contact.phone_raw') }}" class="btn-line-light"><x-ri name="lucide-phone" class="size-4" /> {{ config('site.contact.phone') }}</a>
             </div>
         </div>
     </div>

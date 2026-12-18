@@ -6,7 +6,7 @@
             <div class="mt-6 flex gap-2">
                 @foreach (config('site.social') as $network => $url)
                     <a href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ ucfirst($network) }}" class="grid size-10 place-items-center rounded-[12px] border border-line bg-white text-navy-900 transition-colors hover:border-navy-900 hover:bg-navy-900 hover:text-white">
-                        <x-dynamic-component :component="'si-'.$network" class="size-4" />
+                        <x-ri :name="'si-'.$network" class="size-4" />
                     </a>
                 @endforeach
             </div>
@@ -34,10 +34,10 @@
         <div class="col-span-2 lg:col-span-3">
             <h3 class="text-[1.2rem] font-bold text-navy-900">Customer Care</h3>
             <ul class="mt-4 space-y-3.5 text-sm">
-                <li class="flex gap-3"><x-lucide-phone class="mt-1 size-4 shrink-0 text-teal-600" /><a href="tel:{{ config('site.contact.phone_raw') }}" class="hover:text-navy-900">{{ config('site.contact.phone') }}</a></li>
-                <li class="flex gap-3"><x-lucide-mail class="mt-1 size-4 shrink-0 text-teal-600" /><a href="mailto:{{ config('site.contact.email') }}" class="break-all hover:text-navy-900">{{ config('site.contact.email') }}</a></li>
-                <li class="flex gap-3"><x-lucide-map-pin class="mt-1 size-4 shrink-0 text-teal-600" /><a href="{{ config('site.contact.map') }}" target="_blank" rel="noopener" class="hover:text-navy-900">{{ config('site.contact.location') }}</a></li>
-                <li class="flex gap-3"><x-lucide-clock class="mt-1 size-4 shrink-0 text-teal-600" />{{ config('site.contact.hours') }}</li>
+                <li class="flex gap-3"><x-ri name="lucide-phone" class="mt-1 size-4 shrink-0 text-teal-600" /><a href="tel:{{ config('site.contact.phone_raw') }}" class="hover:text-navy-900">{{ config('site.contact.phone') }}</a></li>
+                <li class="flex gap-3"><x-ri name="lucide-mail" class="mt-1 size-4 shrink-0 text-teal-600" /><a href="mailto:{{ config('site.contact.email') }}" class="break-all hover:text-navy-900">{{ config('site.contact.email') }}</a></li>
+                <li class="flex gap-3"><x-ri name="lucide-map-pin" class="mt-1 size-4 shrink-0 text-teal-600" /><a href="{{ config('site.contact.map') }}" target="_blank" rel="noopener" class="hover:text-navy-900">{{ config('site.contact.location') }}</a></li>
+                <li class="flex gap-3"><x-ri name="lucide-clock" class="mt-1 size-4 shrink-0 text-teal-600" />{{ config('site.contact.hours') }}</li>
             </ul>
         </div>
     </div>
