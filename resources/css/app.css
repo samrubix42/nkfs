@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/*
+ * Brand palette taken from the NKFS FinVision logo:
+ * navy "NKFS", slate "Fin", teal "Vision". Flat colours only, no gradients.
+ */
+@theme {
+    --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Sora', 'Manrope', ui-sans-serif, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+    --color-ink: #16232e;
+    --color-navy-950: #08203a;
+    --color-navy-900: #0d3360;
+    --color-navy-800: #164273;
+    --color-teal-50: #e8f3f1;
+    --color-teal-100: #cfe7e3;
+    --color-teal-400: #4fb3a7;
+    --color-teal-500: #138f84;
+    --color-teal-600: #0f776e;
+    --color-teal-700: #0b5f58;
+    --color-slate-brand: #97abb5;
+    --color-paper: #f4f6f5;
+    --color-line: #dce2e5;
+    --color-muted: #55646e;
+
+    --radius-card: 22px;
+    --radius-btn: 12px;
+    --shadow-soft: 0 18px 50px rgb(13 51 96 / 0.08);
+}
+
+@layer base {
+    html { scroll-behavior: smooth; }
+    body { @apply bg-white font-sans text-[16px] text-ink antialiased; }
+    h1, h2, h3, h4 { @apply font-display tracking-[-0.02em]; }
+    ::selection { @apply bg-teal-100 text-navy-900; }
+}
+
+/* Type scale matched to nkfsindia.com (48/35px, 45/29px, 21px, 19/16px, 15px) */
+@utility t-h1 { font-size: 2.2rem; line-height: 1.15; @media (width >= 64rem) { font-size: 3rem; } }
+@utility t-h2 { font-size: 1.8rem; line-height: 1.2; @media (width >= 64rem) { font-size: 2.8rem; } }
+@utility t-h3 { font-size: 1.3rem; line-height: 1.36; }
+@utility t-lead { font-size: 1rem; line-height: 1.6; @media (width >= 40rem) { font-size: 1.2rem; } }
+@utility t-stat { font-size: 2.2rem; line-height: 1; }
+
+@utility container-x { @apply mx-auto w-full max-w-[1380px] px-4 lg:px-5; }
+
+/* Small uppercase label above headings */
+@utility kicker { @apply block font-mono text-[0.875rem] font-medium tracking-[0.08em] text-teal-600 uppercase; }
+
+/* Rounded surfaces (flat colour, soft shadow) */
+@utility panel { @apply rounded-[var(--radius-card)] border border-line bg-white; }
+@utility panel-raised { @apply panel shadow-[var(--shadow-soft)]; }
+@utility tile { @apply panel p-7 transition-[border-color,box-shadow] duration-200 hover:border-teal-500/40 hover:shadow-[var(--shadow-soft)]; }
+@utility icon-box { @apply grid size-12 place-items-center rounded-[14px] bg-teal-50 text-teal-600; }
+
+/* Buttons: rounded rectangles, flat */
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-[var(--radius-btn)] border px-6 py-3 text-[0.9rem] font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500; }
+@utility btn-primary { @apply btn border-teal-500 bg-teal-500 text-white hover:border-teal-600 hover:bg-teal-600; }
+@utility btn-dark { @apply btn border-navy-900 bg-navy-900 text-white hover:border-navy-950 hover:bg-navy-950; }
+@utility btn-light { @apply btn border-white bg-white text-navy-900 hover:bg-paper; }
+@utility btn-line-light { @apply btn border-white/40 text-white hover:border-white; }
+@utility btn-outline { @apply btn border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white; }
+
+/* Text link with arrow */
+@utility link-arrow { @apply inline-flex items-center gap-1.5 text-[0.95rem] font-semibold text-teal-600 underline-offset-4 hover:underline; }
+
+/* Forms */
+@utility field { @apply h-12 w-full rounded-[var(--radius-btn)] border border-line bg-white px-4 text-[0.95rem] text-ink shadow-[0_1px_2px_rgb(13_51_96/0.04)] transition-[border-color,box-shadow] placeholder:text-muted/60 hover:border-slate-brand focus:border-teal-500 focus:ring-4 focus:ring-teal-500/12 focus:outline-none; }
+@utility field-group { @apply flex h-12 w-full overflow-hidden rounded-[var(--radius-btn)] border border-line bg-white shadow-[0_1px_2px_rgb(13_51_96/0.04)] transition-[border-color,box-shadow] hover:border-slate-brand focus-within:border-teal-500 focus-within:ring-4 focus-within:ring-teal-500/12; }
+@utility field-error { @apply border-red-400 hover:border-red-400 focus:border-red-500 focus:ring-red-500/12 focus-within:border-red-500 focus-within:ring-red-500/12; }
+@utility field-icon { @apply pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-slate-brand; }
+@utility field-msg { @apply mt-1.5 text-[0.85rem] text-red-600; }
+@utility label { @apply mb-2 block text-[0.95rem] font-semibold text-navy-900; }
+@utility form-step {
+    @apply flex items-center gap-2.5 font-display text-base font-semibold text-navy-900;
+    & > span { @apply grid size-7 place-items-center rounded-[9px] bg-navy-900 text-[0.8rem] text-white; }
+}
+@utility choice {
+    @apply flex cursor-pointer flex-col gap-2.5 rounded-[14px] border border-line bg-white p-4 transition-[border-color,background-color,box-shadow] hover:border-slate-brand;
+    &:has(input:checked) { @apply border-teal-500 bg-teal-50 ring-1 ring-teal-500; }
+    &:has(input:focus-visible) { @apply ring-4 ring-teal-500/20; }
+}
+
+.reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+input[type='range'] { width: 100%; cursor: pointer; accent-color: var(--color-teal-500); }
+
+/* Image service card */
+@utility service-card { @apply flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-white p-2.5 transition-[border-color,box-shadow] duration-200 hover:border-teal-500/40 hover:shadow-[var(--shadow-soft)]; }
+
+/* Continuous auto-scroll row (two identical copies, shifted by half) */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { overflow: hidden; }
+.marquee-track { display: flex; width: max-content; animation: marquee 55s linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+    .marquee { overflow-x: auto; }
+    .marquee-track { animation: none; }
+}
+
+[x-cloak] { display: none !important; }

@@ -1,0 +1,55 @@
+<footer class="bg-paper text-muted">
+    <div class="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+            <x-logo class="h-16" />
+            <p class="mt-6 max-w-sm text-[0.95rem] leading-relaxed">{{ config('site.name') }} is a part of {{ config('site.legal_name') }}, bringing over {{ config('site.experience_years') }} years of experience in banking, investments and insurance.</p>
+            <div class="mt-6 flex gap-2">
+                @foreach (config('site.social') as $network => $url)
+                    <a href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ ucfirst($network) }}" class="grid size-10 place-items-center rounded-[12px] border border-line bg-white text-navy-900 transition-colors hover:border-navy-900 hover:bg-navy-900 hover:text-white">
+                        <x-icon :name="$network" class="size-4" />
+                    </a>
+                @endforeach
+            </div>
+        </div>
+
+        <div class="lg:col-span-2">
+            <h3 class="text-[1.2rem] font-bold text-navy-900">Company</h3>
+            <ul class="mt-4 space-y-2.5 text-sm">
+                @foreach (site_menu() as $item)
+                    <li><a href="{{ $item['href'] }}" @if ($item['enabled']) wire:navigate @else x-data x-on:click.prevent aria-disabled="true" @endif class="hover:text-navy-900 hover:underline">{{ $item['label'] }}</a></li>
+                @endforeach
+                <li><a href="{{ page_url('contact') }}" x-data x-on:click.prevent="$dispatch('open-enquiry')" class="hover:text-navy-900 hover:underline">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+            <h3 class="text-[1.2rem] font-bold text-navy-900">Core Services</h3>
+            <ul class="mt-4 space-y-2.5 text-sm">
+                @foreach (array_slice(config('site.core_services'), 0, 6) as $service)
+                    <li><a href="{{ page_url('services', $service['slug']) }}" @unless (page_enabled('services')) x-data x-on:click.prevent aria-disabled="true" @endunless class="hover:text-navy-900 hover:underline">{{ $service['title'] }}</a></li>
+                @endforeach
+            </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+            <h3 class="text-[1.2rem] font-bold text-navy-900">Customer Care</h3>
+            <ul class="mt-4 space-y-3.5 text-sm">
+                <li class="flex gap-3"><x-icon name="phone" class="mt-1 size-4 shrink-0 text-teal-600" /><a href="tel:{{ config('site.contact.phone_raw') }}" class="hover:text-navy-900">{{ config('site.contact.phone') }}</a></li>
+                <li class="flex gap-3"><x-icon name="mail" class="mt-1 size-4 shrink-0 text-teal-600" /><a href="mailto:{{ config('site.contact.email') }}" class="break-all hover:text-navy-900">{{ config('site.contact.email') }}</a></li>
+                <li class="flex gap-3"><x-icon name="pin" class="mt-1 size-4 shrink-0 text-teal-600" /><a href="{{ config('site.contact.map') }}" target="_blank" rel="noopener" class="hover:text-navy-900">{{ config('site.contact.location') }}</a></li>
+                <li class="flex gap-3"><x-icon name="clock" class="mt-1 size-4 shrink-0 text-teal-600" />{{ config('site.contact.hours') }}</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="bg-navy-950 text-white/65">
+        <div class="container-x py-6 text-[0.85rem] leading-relaxed">
+            <p>{{ implode(' | ', config('site.registrations')) }} | Category: {{ config('site.categories') }}</p>
+            <p class="mt-2">Mutual fund investments are subject to market risks. Read all scheme related documents carefully before investing.</p>
+            <div class="mt-4 flex flex-col justify-between gap-2 border-t border-white/10 pt-4 sm:flex-row">
+                <p>&copy; {{ date('Y') }} {{ config('site.name') }}. All rights reserved.</p>
+                <p>Principal Officer: {{ config('site.founder.name') }} (Ex Veteran Banker &amp; MSME Expert)</p>
+            </div>
+        </div>
+    </div>
+</footer>
