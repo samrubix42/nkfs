@@ -18,13 +18,25 @@ if (! function_exists('page_url')) {
      * Link to a named page, or "#" while that page's route is switched off.
      * Lets templates link to pages that are not live yet without breaking.
      */
-    function page_url(?string $name, ?string $fragment = null): string
+    function page_url(?string $name, ?string $fragment = null, array $params = []): string
     {
         if (! page_enabled($name)) {
             return '#';
         }
 
-        return route($name).($fragment ? '#'.$fragment : '');
+        return route($name, $params).($fragment ? '#'.$fragment : '');
+    }
+}
+
+if (! function_exists('service_url')) {
+    /**
+     * Link to a core or consultancy service detail page by slug.
+     */
+    function service_url(string $slug): string
+    {
+        $group = collect(config('site.consultancy_services'))->contains('slug', $slug) ? 'consultancy' : 'services';
+
+        return page_url($group.'.show', null, ['slug' => $slug]);
     }
 }
 
@@ -43,8 +55,8 @@ if (! function_exists('site_menu')) {
             if (isset($item['children_from'])) {
                 $children = array_map(fn (array $service) => [
                     'label' => $service['title'],
-                    'route' => $item['route'],
-                    'fragment' => $service['slug'] ?? Str::slug($service['title']),
+                    'route' => $item['child_route'] ?? $item['route'],
+                    'params' => ['slug' => $service['slug'] ?? Str::slug($service['title'])],
                 ], config('site.'.$item['children_from'], []));
             }
 
@@ -55,7 +67,7 @@ if (! function_exists('site_menu')) {
             $href = match (true) {
                 $external => $item['url'],
                 $enquiry => page_url('contact'),
-                default => page_url($route, $item['fragment'] ?? null),
+                default => page_url($route, $item['fragment'] ?? null, $item['params'] ?? []),
             };
 
             $children = array_map($resolve, $children);
@@ -67,7 +79,9 @@ if (! function_exists('site_menu')) {
                 'enabled' => $external || $enquiry || $href !== '#',
                 'external' => $external,
                 'enquiry' => $enquiry,
-                'active' => (page_enabled($route) && request()->routeIs($route) && empty($item['fragment']))
+                'active' => (page_enabled($route) && request()->routeIs($route) && empty($item['fragment'])
+                        && (empty($item['params']) || request()->route('slug') === $item['params']['slug']))
+                    || (isset($item['child_route']) && request()->routeIs($item['child_route']))
                     || collect($children)->contains('active', true),
                 'children' => $children,
             ];

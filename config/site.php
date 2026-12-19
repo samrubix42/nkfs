@@ -31,6 +31,12 @@ return [
         'map' => 'https://maps.google.com/?q=Chandni+Chowk+Kolkata',
         'map_embed' => 'https://maps.google.com/maps?q=Chandni%20Chowk%20Kolkata&output=embed',
         'hours' => 'Mon - Sat, 10:00 AM - 7:00 PM',
+        'support_email' => 'info@nkfsindia.in',
+        'support_hours' => '9 AM - 6 PM (Mon - Sat)',
+        'offices' => [
+            ['label' => 'Registered Office', 'address' => '253, B. M. Road, Garia, Kolkata, West Bengal - 700084'],
+            ['label' => 'Branch Office', 'address' => 'Gagan Apartment, 603, Exhibition Road, Patna, Bihar - 800001'],
+        ],
     ],
 
     'mf_login' => 'https://nkfsindia.investwell.app/app/#/login',
@@ -61,10 +67,10 @@ return [
     'vision' => "To be India's most trusted financial advisory network, recognised for ethical practices, client-first service and excellence in financial innovation.",
 
     'values' => [
-        ['icon' => 'lucide-shield-check', 'title' => 'Integrity', 'text' => 'Honest, transparent advice in every recommendation we make.'],
-        ['icon' => 'lucide-users', 'title' => 'Client-Centric Approach', 'text' => 'Your goals shape the plan, not products or commissions.'],
-        ['icon' => 'lucide-sparkles', 'title' => 'Innovation', 'text' => 'Modern tools and fresh thinking for evolving financial needs.'],
-        ['icon' => 'lucide-target', 'title' => 'Commitment', 'text' => 'Long-term relationships, with follow-through at every stage.'],
+        ['icon' => 'lucide-shield-check', 'title' => 'Integrity', 'text' => 'We uphold the highest ethical standards, with complete transparency and trust in every recommendation.'],
+        ['icon' => 'lucide-users', 'title' => 'Client-Centric Approach', 'text' => 'Your goals come first. We listen, analyse and customise solutions around them.'],
+        ['icon' => 'lucide-sparkles', 'title' => 'Innovation', 'text' => 'Modern tools and analytics for smarter, faster, data-driven financial advice.'],
+        ['icon' => 'lucide-target', 'title' => 'Commitment', 'text' => 'We stay your partner through every stage of your financial journey.'],
     ],
 
     'features' => [
@@ -85,23 +91,23 @@ return [
     ],
 
     'consultancy_services' => [
-        ['icon' => 'lucide-trending-down', 'title' => 'MSME Business Cost Optimisation', 'text' => 'Cut banking and operating costs to improve margins and liquidity.'],
-        ['icon' => 'lucide-scale', 'title' => 'MSME Regulatory Grievances with Bank', 'text' => 'Structured escalation and follow-up for unresolved banking issues.'],
-        ['icon' => 'lucide-compass', 'title' => 'Financial Planning', 'text' => 'Step-by-step, goal-based plans from budgeting to estate planning.'],
-        ['icon' => 'lucide-sun', 'title' => 'Retirement', 'text' => 'Build a dependable income for the years after work.'],
-        ['icon' => 'lucide-chart-pie', 'title' => 'Asset Advisory', 'text' => 'Allocation across equity, debt, mutual funds and alternative assets.'],
-        ['icon' => 'lucide-rocket', 'title' => 'SME IPO Listing', 'text' => 'Guidance for SMEs preparing to raise capital through listing.'],
-        ['icon' => 'lucide-factory', 'title' => 'Factory / Office Set Up in SEZ Campus', 'text' => 'Support for setting up operations in Special Economic Zones.'],
-        ['icon' => 'lucide-scroll-text', 'title' => 'Estate Planning', 'text' => 'Protect and pass on your wealth smoothly to the next generation.'],
+        ['slug' => 'msme-business-cost-optimisation', 'icon' => 'lucide-trending-down', 'title' => 'MSME Business Cost Optimisation', 'text' => 'Cut banking and operating costs to improve margins and liquidity.'],
+        ['slug' => 'msme-regulatory-grievances-with-bank', 'icon' => 'lucide-scale', 'title' => 'MSME Regulatory Grievances with Bank', 'text' => 'Structured escalation and follow-up for unresolved banking issues.'],
+        ['slug' => 'financial-planning', 'icon' => 'lucide-compass', 'title' => 'Financial Planning', 'text' => 'Step-by-step, goal-based plans from budgeting to estate planning.'],
+        ['slug' => 'retirement', 'icon' => 'lucide-sun', 'title' => 'Retirement', 'text' => 'Build a dependable income for the years after work.'],
+        ['slug' => 'asset-advisory', 'icon' => 'lucide-chart-pie', 'title' => 'Asset Advisory', 'text' => 'Allocation across equity, debt, mutual funds and alternative assets.'],
+        ['slug' => 'sme-ipo-listing', 'icon' => 'lucide-rocket', 'title' => 'SME IPO Listing', 'text' => 'Guidance for SMEs preparing to raise capital through listing.'],
+        ['slug' => 'factory-office-set-up-in-sez-campus', 'icon' => 'lucide-factory', 'title' => 'Factory / Office Set Up in SEZ Campus', 'text' => 'Support for setting up operations in Special Economic Zones.'],
+        ['slug' => 'estate-planning', 'icon' => 'lucide-scroll-text', 'title' => 'Estate Planning', 'text' => 'Protect and pass on your wealth smoothly to the next generation.'],
     ],
 
     'advisory' => [
         'offer' => [
-            'Tailored investment strategies',
-            'Goal-based financial planning',
-            'Periodic portfolio review',
-            'Risk profiling & suitability assessment',
-            'Transparent reporting & communication',
+            'Tailored investment strategies across equity, debt and mutual funds',
+            'Goal-based planning for retirement, education, wealth creation and tax',
+            'Periodic portfolio review and rebalancing',
+            'Risk profiling and suitability assessment',
+            'Transparent reporting with direct access to your advisor',
         ],
         'governance' => [
             'Every engagement starts with a formal advisory agreement.',
@@ -129,13 +135,14 @@ return [
     ],
 
     'articles' => [
-        ['title' => 'Understanding Goal-Based Financial Planning', 'tag' => 'Planning', 'url' => 'https://nkfsfinvision.in/goal-based-financial-planning/'],
-        ['title' => 'MSME Loan Eligibility & Best Practices', 'tag' => 'MSME', 'url' => 'https://nkfsfinvision.in/msme-regulatory-grievances-with-bank/'],
-        ['title' => 'Investment Options for Beginners', 'tag' => 'Investing', 'url' => 'https://nkfsfinvision.in/investment-advisory/'],
-        ['title' => 'Understanding Personal vs Business Loans', 'tag' => 'Loans', 'url' => 'https://nkfsfinvision.in/personal-and-business-loan/'],
-        ['title' => 'Retirement Planning: How Early is Early?', 'tag' => 'Retirement', 'url' => 'https://nkfsfinvision.in/retirement-planning/'],
-        ['title' => 'Download Financial Resources', 'tag' => 'Resources', 'url' => 'https://nkfsfinvision.in/resources/'],
+        ['title' => 'Understanding Goal-Based Financial Planning', 'tag' => 'Planning', 'image' => 'financial-planning', 'text' => 'Why tying every investment to a specific goal, amount and date leads to better decisions and fewer surprises.', 'url' => 'https://nkfsfinvision.in/goal-based-financial-planning/'],
+        ['title' => 'MSME Loan Eligibility & Best Practices', 'tag' => 'MSME', 'image' => 'msme-regulatory-grievances-with-bank', 'text' => 'What lenders look for in an MSME loan application, and how to prepare a file that gets approved faster.', 'url' => 'https://nkfsfinvision.in/msme-regulatory-grievances-with-bank/'],
+        ['title' => 'Investment Options for Beginners', 'tag' => 'Investing', 'image' => 'mutual-fund-insurance', 'text' => 'From SIPs to debt funds: a simple guide to the first investments every beginner should understand.', 'url' => 'https://nkfsfinvision.in/investment-advisory/'],
+        ['title' => 'Understanding Personal vs Business Loans', 'tag' => 'Loans', 'image' => 'personal-business-loan', 'text' => 'How the two differ in eligibility, rates, documentation and tax treatment, and when to choose each.', 'url' => 'https://nkfsfinvision.in/personal-and-business-loan/'],
+        ['title' => 'Retirement Planning: How Early is Early?', 'tag' => 'Retirement', 'image' => 'retirement', 'text' => 'Why starting in your 30s changes everything, and what PF and EPF alone may not cover.', 'url' => 'https://nkfsfinvision.in/retirement-planning/'],
     ],
+
+    'resources_url' => 'https://nkfsfinvision.in/resources/',
 
     'profiles' => [
         'Salaried',
@@ -152,25 +159,26 @@ return [
      |   action         'enquiry' opens the free-counselling pop-up
      |   children       dropdown items
      |   children_from  build the dropdown from a services list in this file
+     |   child_route    route those dropdown items link to (takes the service slug)
      |   icon           Blade Icons name shown in the phone menu
      */
     'menu' => [
         ['label' => 'Home', 'route' => 'home', 'icon' => 'lucide-house'],
         ['label' => 'About', 'route' => 'about', 'icon' => 'lucide-info', 'children' => [
             ['label' => 'About Us', 'route' => 'about'],
-            ['label' => 'Financial Health Quiz', 'route' => 'financial-health-quiz'],
+            ['label' => 'Financial Health Quiz', 'route' => 'quiz'],
             ['label' => 'Free One Hour Consultation', 'action' => 'enquiry'],
             ['label' => 'Compatibility Check', 'route' => 'compatibility-check'],
         ]],
-        ['label' => 'Core Services', 'route' => 'services', 'icon' => 'lucide-briefcase-business', 'children_from' => 'core_services'],
-        ['label' => 'Consultancy Services', 'route' => 'consultancy', 'icon' => 'lucide-lightbulb', 'children_from' => 'consultancy_services'],
+        ['label' => 'Core Services', 'route' => 'services', 'icon' => 'lucide-briefcase-business', 'children_from' => 'core_services', 'child_route' => 'services.show'],
+        ['label' => 'Consultancy Services', 'route' => 'consultancy', 'icon' => 'lucide-lightbulb', 'children_from' => 'consultancy_services', 'child_route' => 'consultancy.show'],
         ['label' => 'Knowledge & Workshop', 'route' => 'knowledge', 'icon' => 'lucide-graduation-cap', 'children' => [
             ['label' => 'News', 'route' => 'knowledge', 'fragment' => 'news'],
-            ['label' => 'Videos', 'url' => 'https://www.youtube.com/@nkfsfinvision'],
+            ['label' => 'Videos', 'route' => 'knowledge', 'fragment' => 'videos'],
         ]],
         ['label' => 'Compliance', 'route' => 'compliance', 'icon' => 'lucide-shield-check', 'children' => [
             ['label' => 'Grievance Mechanism', 'route' => 'compliance', 'fragment' => 'grievance'],
-            ['label' => 'Terms and Conditions', 'route' => 'compliance', 'fragment' => 'disclosures'],
+            ['label' => 'Terms and Conditions', 'route' => 'compliance', 'fragment' => 'terms'],
         ]],
         ['label' => 'Partner with Us', 'route' => 'partner', 'icon' => 'lucide-handshake'],
     ],

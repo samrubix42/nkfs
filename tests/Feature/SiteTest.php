@@ -2,8 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Livewire\EnquiryForm;
-use App\Livewire\PartnerForm;
 use App\Models\Enquiry;
 use App\Models\PartnerRequest;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -27,16 +25,38 @@ class SiteTest extends TestCase
         $this->get(route('home'))->assertOk()->assertSee(config('site.name'));
     }
 
-    #[TestWith(['/about-us'])]
-    #[TestWith(['/core-services'])]
-    #[TestWith(['/consultancy-services'])]
-    #[TestWith(['/knowledge-center'])]
-    #[TestWith(['/compliance'])]
-    #[TestWith(['/partner-with-us'])]
-    #[TestWith(['/contact-us'])]
-    public function test_other_pages_are_switched_off_for_now(string $uri): void
+    #[TestWith(['/about-us', 'Transparency. Integrity. Growth.'])]
+    #[TestWith(['/financial-health-quiz', 'Financial Health Quiz'])]
+    #[TestWith(['/compatibility-check', 'What qualities do you look for in your advisor?'])]
+    #[TestWith(['/core-services', 'Banking cost optimisation for working capital'])]
+    #[TestWith(['/consultancy-services', 'Governance &amp; compliance'])]
+    #[TestWith(['/knowledge-center', 'Understanding Goal-Based Financial Planning'])]
+    #[TestWith(['/compliance', 'Client queries &amp; complaints'])]
+    #[TestWith(['/partner-with-us', 'Become a partner'])]
+    #[TestWith(['/contact-us', 'Get in touch'])]
+    public function test_inner_pages_render(string $uri, string $text): void
     {
-        $this->get($uri)->assertNotFound();
+        $this->get($uri)->assertOk()->assertSee($text, false);
+    }
+
+    public function test_every_service_detail_page_renders(): void
+    {
+        foreach (config('site.core_services') as $service) {
+            $this->get(route('services.show', $service['slug']))->assertOk()
+                ->assertSee(e(config('service_pages.'.$service['slug'].'.headline')), false);
+        }
+
+        foreach (config('site.consultancy_services') as $service) {
+            $this->get(route('consultancy.show', $service['slug']))->assertOk()
+                ->assertSee(e(config('service_pages.'.$service['slug'].'.headline')), false);
+        }
+    }
+
+    public function test_unknown_or_wrong_group_service_is_not_found(): void
+    {
+        $this->get('/core-services/does-not-exist')->assertNotFound();
+        $this->get('/core-services/retirement')->assertNotFound();
+        $this->get('/consultancy-services/car-home-loan')->assertNotFound();
     }
 
     public function test_menu_matches_the_main_site(): void
@@ -52,24 +72,24 @@ class SiteTest extends TestCase
             ->assertSee('MF Login');
     }
 
-    public function test_links_to_switched_off_pages_do_not_break(): void
+    public function test_menu_links_to_service_detail_pages(): void
     {
-        $this->assertSame('#', page_url('about'));
-        $this->assertSame('#', page_url('services', 'car-home-loan'));
-        $this->assertSame(route('home'), page_url('home'));
+        $this->assertSame(route('services.show', 'car-home-loan'), service_url('car-home-loan'));
+        $this->assertSame(route('consultancy.show', 'retirement'), service_url('retirement'));
+        $this->get(route('home'))->assertSee(route('consultancy.show', 'sme-ipo-listing'));
     }
 
     public function test_home_page_has_enquiry_form_and_popup(): void
     {
         $this->get(route('home'))
-            ->assertSeeLivewire(EnquiryForm::class)
+            ->assertSeeLivewire('enquiry-form')
             ->assertSee('Request a Call Back')
             ->assertSee('Questions about your insurance, loans or portfolio?');
     }
 
     public function test_enquiry_is_stored(): void
     {
-        Livewire::test(EnquiryForm::class)
+        Livewire::test('enquiry-form')
             ->set('first_name', 'Rahul')
             ->set('email', 'rahul@example.com')
             ->set('phone', '9876543210')
@@ -85,7 +105,7 @@ class SiteTest extends TestCase
 
     public function test_popup_enquiry_is_stored(): void
     {
-        Livewire::test(EnquiryForm::class, ['variant' => 'modal'])
+        Livewire::test('enquiry-form', ['variant' => 'modal'])
             ->assertSee('Request a Call Back')
             ->set('first_name', 'Asha')
             ->set('email', 'asha@example.com')
@@ -99,7 +119,7 @@ class SiteTest extends TestCase
 
     public function test_invalid_enquiry_is_rejected(): void
     {
-        Livewire::test(EnquiryForm::class)
+        Livewire::test('enquiry-form')
             ->set('email', 'not-an-email')
             ->set('profile', 'Hacker')
             ->call('submit')
@@ -111,7 +131,7 @@ class SiteTest extends TestCase
 
     public function test_fields_are_validated_as_the_visitor_types(): void
     {
-        Livewire::test(EnquiryForm::class)
+        Livewire::test('enquiry-form')
             ->set('phone', 'abc')
             ->assertHasErrors(['phone' => 'regex'])
             ->assertSee('Please enter a valid mobile number')
@@ -121,7 +141,7 @@ class SiteTest extends TestCase
 
     public function test_partner_request_is_stored(): void
     {
-        Livewire::test(PartnerForm::class)
+        Livewire::test('partner-form')
             ->set('name', 'Asha Gupta')
             ->set('email', 'asha@example.com')
             ->set('phone', '9876543210')
@@ -134,7 +154,7 @@ class SiteTest extends TestCase
 
     public function test_invalid_partner_request_is_rejected(): void
     {
-        Livewire::test(PartnerForm::class)
+        Livewire::test('partner-form')
             ->call('submit')
             ->assertHasErrors(['name', 'email', 'phone']);
 

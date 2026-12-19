@@ -113,3 +113,19 @@ input[type='range'] { width: 100%; cursor: pointer; accent-color: var(--color-te
     .icon { display: inline-block; flex-shrink: 0; width: 1em; height: 1em; line-height: 1; font-style: normal; container-type: size; }
     .icon::before { display: block; font-size: 100cqh; line-height: 1; text-align: center; }
 }
+
+/* ------------------------------------------------------------------ Admin panel */
+@utility a-card { @apply rounded-[16px] border border-line bg-white; }
+@utility a-input { @apply h-10 w-full rounded-[10px] border border-line bg-white px-3 text-sm text-ink transition-[border-color,box-shadow] placeholder:text-muted/60 hover:border-slate-brand focus:border-teal-500 focus:ring-4 focus:ring-teal-500/12 focus:outline-none; }
+@utility a-btn { @apply inline-flex h-10 items-center justify-center gap-2 rounded-[10px] border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500 disabled:opacity-60; }
+@utility a-btn-primary { @apply a-btn border-navy-900 bg-navy-900 text-white hover:bg-navy-950; }
+@utility a-btn-ghost { @apply a-btn border-line bg-white text-navy-900 hover:border-slate-brand hover:bg-[#f8f9fa]; }
+@utility a-btn-danger { @apply a-btn border-red-200 bg-white text-red-600 hover:border-red-300 hover:bg-red-50; }
+@utility a-th { @apply px-4 py-3 text-left text-[0.72rem] font-semibold tracking-[0.06em] text-muted uppercase; }
+@utility a-td { @apply px-4 py-3.5 text-sm; }
+@utility a-label { @apply mb-1.5 block text-sm font-semibold text-navy-900; }
+
+.status-new { @apply bg-teal-50 text-teal-700 ring-teal-600/20; }
+.status-contacted { @apply bg-sky-50 text-sky-700 ring-sky-600/20; }
+.status-converted { @apply bg-emerald-50 text-emerald-700 ring-emerald-600/20; }
+.status-closed { @apply bg-slate-100 text-slate-600 ring-slate-500/20; }

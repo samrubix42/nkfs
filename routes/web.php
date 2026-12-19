@@ -1,19 +1,46 @@
 <?php
 
-use App\Livewire\Pages;
+use App\Http\Controllers\Admin\ExportController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::livewire('/', Pages\Home::class)->name('home');
+/*
+ | Public website: Livewire multi-file page components in resources/views/pages.
+ | Menu items and buttons resolve through page_url() in app/helpers.php, so
+ | commenting a route out turns its links into "#".
+ */
+Route::livewire('/', 'pages::home')->name('home');
+Route::livewire('/about-us', 'pages::about')->name('about');
+Route::livewire('/financial-health-quiz', 'pages::quiz')->name('quiz');
+Route::livewire('/compatibility-check', 'pages::compatibility')->name('compatibility-check');
+Route::livewire('/core-services', 'pages::services')->name('services');
+Route::livewire('/core-services/{slug}', 'pages::service-detail')->name('services.show');
+Route::livewire('/consultancy-services', 'pages::consultancy')->name('consultancy');
+Route::livewire('/consultancy-services/{slug}', 'pages::service-detail')->name('consultancy.show');
+Route::livewire('/knowledge-center', 'pages::knowledge')->name('knowledge');
+Route::livewire('/compliance', 'pages::compliance')->name('compliance');
+Route::livewire('/partner-with-us', 'pages::partner')->name('partner');
+Route::livewire('/contact-us', 'pages::contact')->name('contact');
 
 /*
- | Other pages are switched off for now. Menu items and buttons that point to
- | them render as "#" (see page_url() in app/helpers.php), so uncommenting a
- | line below is all it takes to bring that page live again.
+ | Admin panel: resources/views/pages/admin
  */
-// Route::livewire('/about-us', Pages\About::class)->name('about');
-// Route::livewire('/core-services', Pages\Services::class)->name('services');
-// Route::livewire('/consultancy-services', Pages\Consultancy::class)->name('consultancy');
-// Route::livewire('/knowledge-center', Pages\Knowledge::class)->name('knowledge');
-// Route::livewire('/compliance', Pages\Compliance::class)->name('compliance');
-// Route::livewire('/partner-with-us', Pages\Partner::class)->name('partner');
-// Route::livewire('/contact-us', Pages\Contact::class)->name('contact');
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::livewire('/login', 'pages::admin.login')->middleware('guest')->name('login');
+
+    Route::middleware('auth')->group(function () {
+        Route::livewire('/', 'pages::admin.dashboard')->name('dashboard');
+        Route::livewire('/enquiries', 'pages::admin.enquiries')->name('enquiries');
+        Route::livewire('/partners', 'pages::admin.partners')->name('partners');
+        Route::livewire('/account', 'pages::admin.account')->name('account');
+        Route::get('/export/{type}', ExportController::class)->whereIn('type', ['enquiries', 'partners'])->name('export');
+
+        Route::post('/logout', function () {
+            Auth::logout();
+            request()->session()->invalidate();
+            request()->session()->regenerateToken();
+
+            return redirect()->route('admin.login');
+        })->name('logout');
+    });
+});

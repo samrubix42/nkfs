@@ -152,6 +152,31 @@ Alpine.data('enquiryModal', ({ autoOpen = true } = {}) => ({
 }));
 
 /*
+ * Financial health quiz. Each answer scores 0, 1 or 2; the result band
+ * and "areas to work on" are worked out in the browser.
+ */
+const QUIZ_TOPICS = ['Emergency liquidity', 'Emergency fund', 'Life insurance cover', 'Family health insurance', 'Loan EMIs are a large share of income', 'Regular investing', 'Written financial goals', 'Retirement planning', 'Will & nominations', 'Regular reviews'];
+
+Alpine.data('quiz', (total) => ({
+    total,
+    step: 0,
+    done: false,
+    answers: Array(total).fill(null),
+
+    answered() { return this.answers.filter((a) => a !== null).length; },
+    autoNext() { if (this.step < this.total - 1) setTimeout(() => this.step++, 250); },
+    percent() { return Math.round((this.answers.reduce((s, a) => s + (a ?? 0), 0) / (this.total * 2)) * 100); },
+    weak() { return this.answers.map((a, i) => (a === 0 ? QUIZ_TOPICS[i] : null)).filter(Boolean); },
+    band() {
+        const p = this.percent();
+        if (p >= 75) return { label: 'Healthy', color: 'var(--color-teal-500)', title: 'You are in good financial shape.', text: 'Your foundations are strong. A periodic review will keep your plan aligned as your life and the markets change.' };
+        if (p >= 45) return { label: 'Getting there', color: '#d29a1e', title: 'Good start, with a few gaps to close.', text: 'You have the basics in place, but some areas need attention. A focused plan can close these gaps quickly.' };
+        return { label: 'Needs attention', color: '#d0473b', title: 'Your finances need some care.', text: 'Several key areas are exposed. This is common and fixable. Let our advisors help you build a step-by-step plan.' };
+    },
+    reset() { this.answers = Array(this.total).fill(null); this.step = 0; this.done = false; },
+}));
+
+/*
  * Fade sections in as they scroll into view. Runs on first load and after
  * every wire:navigate page change.
  */
