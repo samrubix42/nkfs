@@ -73,6 +73,13 @@
                             <x-ri name="lucide-chevron-down" class="size-4 text-slate-brand transition-transform" x-bind:class="open && 'rotate-180'" />
                         </button>
                         <ul x-show="open" x-collapse x-cloak class="mt-1 mb-2 ml-[1.85rem] border-l border-line pl-4">
+                            @if ($item['enabled'] && ! $item['enquiry'] && ! $item['external'] && ! collect($item['children'])->contains('href', $item['href']))
+                                <li>
+                                    <a href="{{ $item['href'] }}" wire:navigate class="flex items-center justify-between gap-2 rounded-[10px] px-3 py-2.5 text-[0.9rem] font-semibold text-teal-700 hover:bg-paper">
+                                        All {{ $item['label'] }} <x-ri name="lucide-arrow-right" class="size-3.5 shrink-0" />
+                                    </a>
+                                </li>
+                            @endif
                             @foreach ($item['children'] as $child)
                                 <li>
                                     <a href="{{ $child['href'] }}" {!! $linkAttrs($child, 'menu = false; ') !!} class="flex items-center justify-between gap-2 rounded-[10px] px-3 py-2.5 text-[0.9rem] text-navy-900/80 hover:bg-paper">
@@ -119,16 +126,26 @@
         @foreach ($menu as $item)
             @if ($item['children'])
                 <li x-data="{ open: false }" x-on:mouseenter="open = true" x-on:mouseleave="open = false" x-on:keydown.escape="open = false; $refs.button.focus()" x-on:focusout="if (! $el.contains($event.relatedTarget)) open = false" class="relative">
-                    <button type="button" x-ref="button" x-on:click="open = ! open" :aria-expanded="open.toString()" aria-haspopup="true"
-                            @class([
-                                'flex h-14 items-center gap-1.5 border-b-[3px] px-4 pt-[3px] text-[0.9rem] font-semibold whitespace-nowrap transition-colors',
-                                'border-teal-400 text-white' => $item['active'],
-                                'border-transparent text-white/80 hover:text-white' => ! $item['active'],
-                            ])
-                            x-bind:class="open && '!text-white bg-navy-800'">
-                        {{ $item['label'] }}
-                        <x-ri name="lucide-chevron-down" class="size-3.5 transition-transform" x-bind:class="open && 'rotate-180'" />
-                    </button>
+                    @php
+                        $parentClass = 'flex h-14 items-center gap-1.5 border-b-[3px] pt-[3px] text-[0.9rem] font-semibold whitespace-nowrap transition-colors '
+                            .($item['active'] ? 'border-teal-400 text-white' : 'border-transparent text-white/80 hover:text-white');
+                    @endphp
+                    @if ($item['enabled'] && ! $item['enquiry'] && ! $item['external'])
+                        {{-- Label goes to the section page; hovering or focusing it opens the dropdown. --}}
+                        <div class="flex" x-bind:class="open && 'bg-navy-800'">
+                            <a href="{{ $item['href'] }}" wire:navigate x-on:focus="open = true" class="{{ $parentClass }} pl-4" x-bind:class="open && '!text-white'" @if ($item['active']) aria-current="page" @endif>{{ $item['label'] }}</a>
+                            <button type="button" x-ref="button" x-on:click="open = ! open" :aria-expanded="open.toString()" aria-haspopup="true" aria-label="{{ $item['label'] }} menu"
+                                    class="{{ $parentClass }} pr-4 pl-1.5" x-bind:class="open && '!text-white'">
+                                <x-ri name="lucide-chevron-down" class="size-3.5 transition-transform" x-bind:class="open && 'rotate-180'" />
+                            </button>
+                        </div>
+                    @else
+                        <button type="button" x-ref="button" x-on:click="open = ! open" :aria-expanded="open.toString()" aria-haspopup="true"
+                                class="{{ $parentClass }} px-4" x-bind:class="open && '!text-white bg-navy-800'">
+                            {{ $item['label'] }}
+                            <x-ri name="lucide-chevron-down" class="size-3.5 transition-transform" x-bind:class="open && 'rotate-180'" />
+                        </button>
+                    @endif
 
                     <div x-show="open" x-cloak
                          x-transition:enter="transition duration-150 ease-out" x-transition:enter-start="translate-y-1 opacity-0" x-transition:enter-end="translate-y-0 opacity-100"

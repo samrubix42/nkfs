@@ -37,7 +37,6 @@
                 <li class="flex gap-3"><x-ri name="lucide-phone" class="mt-1 size-4 shrink-0 text-teal-600" /><a href="tel:{{ config('site.contact.phone_raw') }}" class="hover:text-navy-900">{{ config('site.contact.phone') }}</a></li>
                 <li class="flex gap-3"><x-ri name="lucide-mail" class="mt-1 size-4 shrink-0 text-teal-600" /><a href="mailto:{{ config('site.contact.email') }}" class="break-all hover:text-navy-900">{{ config('site.contact.email') }}</a></li>
                 <li class="flex gap-3"><x-ri name="lucide-map-pin" class="mt-1 size-4 shrink-0 text-teal-600" /><a href="{{ config('site.contact.map') }}" target="_blank" rel="noopener" class="hover:text-navy-900">{{ config('site.contact.location') }}</a></li>
-                <li class="flex gap-3"><x-ri name="lucide-clock" class="mt-1 size-4 shrink-0 text-teal-600" />{{ config('site.contact.hours') }}</li>
             </ul>
         </div>
     </div>

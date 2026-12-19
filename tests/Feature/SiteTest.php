@@ -33,7 +33,9 @@ class SiteTest extends TestCase
     #[TestWith(['/knowledge-center', 'Understanding Goal-Based Financial Planning'])]
     #[TestWith(['/compliance', 'Client queries &amp; complaints'])]
     #[TestWith(['/partner-with-us', 'Become a partner'])]
-    #[TestWith(['/contact-us', 'Get in touch'])]
+    #[TestWith(['/contact-us', 'Get in Touch'])]
+    #[TestWith(['/news', 'Stay ahead of what changes your money'])]
+    #[TestWith(['/videos', 'Watch our explainer videos'])]
     public function test_inner_pages_render(string $uri, string $text): void
     {
         $this->get($uri)->assertOk()->assertSee($text, false);
@@ -70,6 +72,25 @@ class SiteTest extends TestCase
             ->assertSee('SME IPO Listing')
             ->assertSee('Grievance Mechanism')
             ->assertSee('MF Login');
+    }
+
+    public function test_contact_page_matches_live_details_and_has_map(): void
+    {
+        $this->get(route('contact'))
+            ->assertOk()
+            ->assertSee(config('site.contact.phone'))
+            ->assertSee(config('site.contact.email'))
+            ->assertSee('Have general questions?')
+            ->assertSee('<iframe src="'.e(config('site.contact.map_embed')).'"', false);
+    }
+
+    public function test_header_menu_uses_spa_navigation(): void
+    {
+        $html = $this->get(route('home'))->getContent();
+
+        foreach (['about', 'services', 'consultancy', 'knowledge', 'news', 'videos', 'compliance', 'partner'] as $route) {
+            $this->assertMatchesRegularExpression('#<a href="'.preg_quote(route($route), '#').'"[^>]*wire:navigate#', $html, "Menu link to {$route} should use wire:navigate");
+        }
     }
 
     public function test_menu_links_to_service_detail_pages(): void

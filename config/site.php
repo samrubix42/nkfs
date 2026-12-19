@@ -29,8 +29,7 @@ return [
         'whatsapp' => 'https://wa.me/919038412008',
         'location' => 'Chandni Chowk, Kolkata, West Bengal',
         'map' => 'https://maps.google.com/?q=Chandni+Chowk+Kolkata',
-        'map_embed' => 'https://maps.google.com/maps?q=Chandni%20Chowk%20Kolkata&output=embed',
-        'hours' => 'Mon - Sat, 10:00 AM - 7:00 PM',
+        'map_embed' => 'https://maps.google.com/maps?q=Chandni%20Chowk%2C%20Kolkata&z=15&output=embed',
         'support_email' => 'info@nkfsindia.in',
         'support_hours' => '9 AM - 6 PM (Mon - Sat)',
         'offices' => [
@@ -173,8 +172,9 @@ return [
         ['label' => 'Core Services', 'route' => 'services', 'icon' => 'lucide-briefcase-business', 'children_from' => 'core_services', 'child_route' => 'services.show'],
         ['label' => 'Consultancy Services', 'route' => 'consultancy', 'icon' => 'lucide-lightbulb', 'children_from' => 'consultancy_services', 'child_route' => 'consultancy.show'],
         ['label' => 'Knowledge & Workshop', 'route' => 'knowledge', 'icon' => 'lucide-graduation-cap', 'children' => [
-            ['label' => 'News', 'route' => 'knowledge', 'fragment' => 'news'],
-            ['label' => 'Videos', 'route' => 'knowledge', 'fragment' => 'videos'],
+            ['label' => 'Knowledge Centre', 'route' => 'knowledge'],
+            ['label' => 'News & Workshops', 'route' => 'news'],
+            ['label' => 'Videos', 'route' => 'videos'],
         ]],
         ['label' => 'Compliance', 'route' => 'compliance', 'icon' => 'lucide-shield-check', 'children' => [
             ['label' => 'Grievance Mechanism', 'route' => 'compliance', 'fragment' => 'grievance'],

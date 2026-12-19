@@ -18,6 +18,8 @@ Route::livewire('/core-services/{slug}', 'pages::service-detail')->name('service
 Route::livewire('/consultancy-services', 'pages::consultancy')->name('consultancy');
 Route::livewire('/consultancy-services/{slug}', 'pages::service-detail')->name('consultancy.show');
 Route::livewire('/knowledge-center', 'pages::knowledge')->name('knowledge');
+Route::livewire('/news', 'pages::news')->name('news');
+Route::livewire('/videos', 'pages::videos')->name('videos');
 Route::livewire('/compliance', 'pages::compliance')->name('compliance');
 Route::livewire('/partner-with-us', 'pages::partner')->name('partner');
 Route::livewire('/contact-us', 'pages::contact')->name('contact');
