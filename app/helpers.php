@@ -1,7 +1,8 @@
 <?php
 
+use App\Models\Service;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Str;
 
 if (! function_exists('page_enabled')) {
     /**
@@ -28,15 +29,30 @@ if (! function_exists('page_url')) {
     }
 }
 
+if (! function_exists('site_services')) {
+    /**
+     * Active services in display order, loaded once per request.
+     * Pass 'core' or 'consultancy' to get one type only.
+     *
+     * @return Collection<int, Service>
+     */
+    function site_services(?string $type = null): Collection
+    {
+        $services = once(fn () => Service::active()->ordered()->get());
+
+        return $type ? $services->where('type', $type)->values() : $services;
+    }
+}
+
 if (! function_exists('service_url')) {
     /**
-     * Link to a core or consultancy service detail page by slug.
+     * Link to a core or consultancy service detail page, by model or slug ("#" if it is not active).
      */
-    function service_url(string $slug): string
+    function service_url(Service|string $service): string
     {
-        $group = collect(config('site.consultancy_services'))->contains('slug', $slug) ? 'consultancy' : 'services';
+        $service = is_string($service) ? site_services()->firstWhere('slug', $service) : $service;
 
-        return page_url($group.'.show', null, ['slug' => $slug]);
+        return $service?->url() ?? '#';
     }
 }
 
@@ -53,11 +69,11 @@ if (! function_exists('site_menu')) {
             $children = $item['children'] ?? [];
 
             if (isset($item['children_from'])) {
-                $children = array_map(fn (array $service) => [
-                    'label' => $service['title'],
+                $children = site_services($item['children_from'])->map(fn (Service $service) => [
+                    'label' => $service->title,
                     'route' => $item['child_route'] ?? $item['route'],
-                    'params' => ['slug' => $service['slug'] ?? Str::slug($service['title'])],
-                ], config('site.'.$item['children_from'], []));
+                    'params' => ['slug' => $service->slug],
+                ])->all();
             }
 
             $route = $item['route'] ?? null;

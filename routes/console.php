@@ -21,10 +21,8 @@ Artisan::command('admin:create {email} {--name=Admin} {--password=}', function (
         return 1;
     }
 
-    $user = User::updateOrCreate(
-        ['email' => $email],
-        ['name' => $this->option('name'), 'password' => $password],
-    );
+    $user = User::firstOrNew(['email' => $email]);
+    $user->forceFill(['name' => $this->option('name'), 'password' => $password, 'is_admin' => true])->save();
 
     $this->info(($user->wasRecentlyCreated ? 'Created' : 'Updated')." admin user {$user->email}. Sign in at ".route('admin.login'));
 })->purpose('Create or update an admin panel user');

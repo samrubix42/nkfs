@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Enquiry;
 use App\Models\PartnerRequest;
 use App\Models\User;
+use Database\Seeders\AdminSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -30,7 +31,7 @@ class AdminTest extends TestCase
 
     public function test_admin_can_log_in(): void
     {
-        User::factory()->create(['email' => 'admin@example.com', 'password' => 'secret-pass']);
+        User::factory()->admin()->create(['email' => 'admin@example.com', 'password' => 'secret-pass']);
 
         Livewire::test('pages::admin.login')
             ->set('email', 'admin@example.com')
@@ -43,7 +44,7 @@ class AdminTest extends TestCase
 
     public function test_wrong_password_is_rejected(): void
     {
-        User::factory()->create(['email' => 'admin@example.com', 'password' => 'secret-pass']);
+        User::factory()->admin()->create(['email' => 'admin@example.com', 'password' => 'secret-pass']);
 
         Livewire::test('pages::admin.login')
             ->set('email', 'admin@example.com')
@@ -54,11 +55,45 @@ class AdminTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_non_admin_user_cannot_log_in(): void
+    {
+        User::factory()->create(['email' => 'user@example.com', 'password' => 'secret-pass']);
+
+        Livewire::test('pages::admin.login')
+            ->set('email', 'user@example.com')
+            ->set('password', 'secret-pass')
+            ->call('login')
+            ->assertHasErrors('email');
+
+        $this->assertGuest();
+    }
+
+    public function test_non_admin_user_cannot_open_admin_pages(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->get(route('admin.dashboard'))->assertForbidden();
+        $this->get(route('admin.export', 'enquiries'))->assertForbidden();
+    }
+
+    public function test_admin_seeder_creates_admin_login(): void
+    {
+        config(['site.admin.email' => 'seeded@example.com', 'site.admin.password' => 'seeded-pass']);
+
+        $this->seed(AdminSeeder::class);
+
+        Livewire::test('pages::admin.login')
+            ->set('email', 'seeded@example.com')
+            ->set('password', 'seeded-pass')
+            ->call('login')
+            ->assertRedirect(route('admin.dashboard'));
+    }
+
     public function test_admin_pages_render(): void
     {
         Enquiry::factory()->count(3)->create();
         PartnerRequest::factory()->create();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->admin()->create());
 
         $this->get(route('admin.dashboard'))->assertOk()->assertSee('Recent enquiries');
         $this->get(route('admin.enquiries'))->assertOk()->assertSee(Enquiry::first()->email);
@@ -68,7 +103,7 @@ class AdminTest extends TestCase
 
     public function test_enquiries_can_be_filtered_updated_and_deleted(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->admin()->create());
         $a = Enquiry::factory()->create(['first_name' => 'Asha', 'email' => 'asha@example.com']);
         $b = Enquiry::factory()->create(['first_name' => 'Ravi', 'email' => 'ravi@example.com', 'status' => 'closed']);
 
@@ -93,7 +128,7 @@ class AdminTest extends TestCase
 
     public function test_invalid_status_is_rejected(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->admin()->create());
         $enquiry = Enquiry::factory()->create();
 
         Livewire::test('pages::admin.enquiries')->call('setStatus', $enquiry->id, 'hacked')->assertStatus(422);
@@ -103,7 +138,7 @@ class AdminTest extends TestCase
 
     public function test_csv_export(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->admin()->create());
         Enquiry::factory()->create(['email' => 'csv@example.com']);
 
         $response = $this->get(route('admin.export', 'enquiries'))->assertOk();
@@ -113,7 +148,7 @@ class AdminTest extends TestCase
 
     public function test_password_can_be_changed(): void
     {
-        $user = User::factory()->create(['password' => 'old-password']);
+        $user = User::factory()->admin()->create(['password' => 'old-password']);
         $this->actingAs($user);
 
         Livewire::test('pages::admin.account')

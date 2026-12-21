@@ -31,7 +31,7 @@ new #[Layout('layouts::admin-auth')] #[Title('Sign in')] class extends Component
             ]);
         }
 
-        if (! Auth::attempt(['email' => $this->email, 'password' => $this->password], $this->remember)) {
+        if (! Auth::attempt(['email' => $this->email, 'password' => $this->password, 'is_admin' => true], $this->remember)) {
             RateLimiter::hit($key);
             throw ValidationException::withMessages(['email' => 'These credentials do not match our records.']);
         }

@@ -5,20 +5,20 @@
 
     <section class="py-14 sm:py-20 lg:py-24">
         <div class="container-x">
-            <x-section-heading eyebrow="What we offer" title="Seven ways we help you bank, borrow, invest and protect">
+            <x-section-heading eyebrow="What we offer" :title="ucfirst(\Illuminate\Support\Number::spell(site_services('core')->count())).' ways we help you bank, borrow, invest and protect'">
                 Choose a service to see how it works, what it covers and how we can help.
             </x-section-heading>
             <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach (config('site.core_services') as $service)
+                @foreach (site_services('core') as $service)
                     <li class="reveal">
-                        <a href="{{ service_url($service['slug']) }}" wire:navigate class="service-card group">
+                        <a href="{{ $service->url() }}" wire:navigate class="service-card group">
                             <div class="relative overflow-hidden rounded-[16px]">
-                                <img src="{{ asset('images/services/'.$service['slug'].'.webp') }}" alt="" width="800" height="600" loading="lazy" class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]">
-                                <span class="absolute top-3 left-3 grid size-11 place-items-center rounded-[12px] bg-white text-teal-600"><x-ri :name="$service['icon']" class="size-5" /></span>
+                                <x-service-image :service="$service" class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                                <span class="absolute top-3 left-3 grid size-11 place-items-center rounded-[12px] bg-white text-teal-600"><x-ri :name="$service->icon ?: 'lucide-briefcase-business'" class="size-5" /></span>
                             </div>
                             <div class="flex flex-1 flex-col px-2 pt-5 pb-2">
-                                <h2 class="t-h3 font-semibold text-navy-900">{{ $service['title'] }}</h2>
-                                <p class="mt-2 flex-1 text-[0.95rem] leading-relaxed text-muted">{{ $service['text'] }}</p>
+                                <h2 class="t-h3 font-semibold text-navy-900">{{ $service->title }}</h2>
+                                <p class="mt-2 flex-1 text-[0.95rem] leading-relaxed text-muted">{{ $service->excerpt }}</p>
                                 <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-600">Learn more <x-ri name="lucide-arrow-right" class="size-4 transition-transform group-hover:translate-x-1" /></span>
                             </div>
                         </a>

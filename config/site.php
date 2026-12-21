@@ -22,11 +22,16 @@ return [
     'experience_years' => 15,
     'clients' => 200,
 
+    /*
+     | Contact details and social links below are defaults: values saved in
+     | Admin → Settings (settings table) override them at boot (App\Models\Setting).
+     */
     'contact' => [
         'phone' => '+91 90384 12008',
         'phone_raw' => '+919038412008',
         'email' => 'nkfsindia@gmail.com',
-        'whatsapp' => 'https://wa.me/919038412008',
+        'whatsapp_number' => '+91 90384 12008',
+        'whatsapp' => 'https://wa.me/919038412008', // derived from whatsapp_number when it is changed in Admin → Settings
         'location' => 'Chandni Chowk, Kolkata, West Bengal',
         'map' => 'https://maps.google.com/?q=Chandni+Chowk+Kolkata',
         'map_embed' => 'https://maps.google.com/maps?q=Chandni%20Chowk%2C%20Kolkata&z=15&output=embed',
@@ -77,27 +82,6 @@ return [
         ['icon' => 'lucide-layers', 'title' => 'Tailored Solutions', 'text' => 'Customised strategies built around your income, risk and goals.'],
         ['icon' => 'lucide-shield-check', 'title' => 'Integrity & Transparency', 'text' => 'Clear disclosures, honest costs and no hidden agendas.'],
         ['icon' => 'lucide-layout-grid', 'title' => 'Comprehensive Services', 'text' => 'From personal wealth to business growth, all under one roof.'],
-    ],
-
-    'core_services' => [
-        ['slug' => 'business-working-capital', 'icon' => 'lucide-building-2', 'title' => 'Business & Working Capital Solution', 'text' => 'Banking cost optimisation, optimised lending rates, treasury and cash-flow management for growing businesses.'],
-        ['slug' => 'insurance-gyan-samadhan', 'icon' => 'lucide-umbrella', 'title' => 'Insurance Gyan & Samadhan', 'text' => 'Understand your cover, close protection gaps and resolve insurance grievances with IRDA.'],
-        ['slug' => 'banking-gyan-samadhan', 'icon' => 'lucide-landmark', 'title' => 'Banking Gyan & Samadhan', 'text' => 'Reduce transaction fees and resolve banking grievances through RBI with expert representation.'],
-        ['slug' => 'mutual-fund-insurance', 'icon' => 'lucide-chart-line', 'title' => 'Mutual Fund & All Types Insurance', 'text' => 'Goal-based mutual fund investing with life, health and general insurance under one roof.'],
-        ['slug' => 'personal-business-loan', 'icon' => 'lucide-wallet', 'title' => 'Personal & Business Loan', 'text' => 'The right loan at the right rate, with guidance on eligibility and documentation.'],
-        ['slug' => 'car-home-loan', 'icon' => 'lucide-house', 'title' => 'Car and Home Loan', 'text' => 'Compare lenders and secure competitive rates for your home or vehicle purchase.'],
-        ['slug' => 'loan-against-securities', 'icon' => 'lucide-key-round', 'title' => 'Loan Against Securities', 'text' => 'Unlock liquidity against mutual funds, bonds and shares without selling your investments.'],
-    ],
-
-    'consultancy_services' => [
-        ['slug' => 'msme-business-cost-optimisation', 'icon' => 'lucide-trending-down', 'title' => 'MSME Business Cost Optimisation', 'text' => 'Cut banking and operating costs to improve margins and liquidity.'],
-        ['slug' => 'msme-regulatory-grievances-with-bank', 'icon' => 'lucide-scale', 'title' => 'MSME Regulatory Grievances with Bank', 'text' => 'Structured escalation and follow-up for unresolved banking issues.'],
-        ['slug' => 'financial-planning', 'icon' => 'lucide-compass', 'title' => 'Financial Planning', 'text' => 'Step-by-step, goal-based plans from budgeting to estate planning.'],
-        ['slug' => 'retirement', 'icon' => 'lucide-sun', 'title' => 'Retirement', 'text' => 'Build a dependable income for the years after work.'],
-        ['slug' => 'asset-advisory', 'icon' => 'lucide-chart-pie', 'title' => 'Asset Advisory', 'text' => 'Allocation across equity, debt, mutual funds and alternative assets.'],
-        ['slug' => 'sme-ipo-listing', 'icon' => 'lucide-rocket', 'title' => 'SME IPO Listing', 'text' => 'Guidance for SMEs preparing to raise capital through listing.'],
-        ['slug' => 'factory-office-set-up-in-sez-campus', 'icon' => 'lucide-factory', 'title' => 'Factory / Office Set Up in SEZ Campus', 'text' => 'Support for setting up operations in Special Economic Zones.'],
-        ['slug' => 'estate-planning', 'icon' => 'lucide-scroll-text', 'title' => 'Estate Planning', 'text' => 'Protect and pass on your wealth smoothly to the next generation.'],
     ],
 
     'advisory' => [
@@ -157,7 +141,7 @@ return [
      |   url            external link
      |   action         'enquiry' opens the free-counselling pop-up
      |   children       dropdown items
-     |   children_from  build the dropdown from a services list in this file
+     |   children_from  build the dropdown from active services of this type (services table)
      |   child_route    route those dropdown items link to (takes the service slug)
      |   icon           Blade Icons name shown in the phone menu
      */
@@ -169,8 +153,8 @@ return [
             ['label' => 'Free One Hour Consultation', 'action' => 'enquiry'],
             ['label' => 'Compatibility Check', 'route' => 'compatibility-check'],
         ]],
-        ['label' => 'Core Services', 'route' => 'services', 'icon' => 'lucide-briefcase-business', 'children_from' => 'core_services', 'child_route' => 'services.show'],
-        ['label' => 'Consultancy Services', 'route' => 'consultancy', 'icon' => 'lucide-lightbulb', 'children_from' => 'consultancy_services', 'child_route' => 'consultancy.show'],
+        ['label' => 'Core Services', 'route' => 'services', 'icon' => 'lucide-briefcase-business', 'children_from' => 'core', 'child_route' => 'services.show'],
+        ['label' => 'Consultancy Services', 'route' => 'consultancy', 'icon' => 'lucide-lightbulb', 'children_from' => 'consultancy', 'child_route' => 'consultancy.show'],
         ['label' => 'Knowledge & Workshop', 'route' => 'knowledge', 'icon' => 'lucide-graduation-cap', 'children' => [
             ['label' => 'Knowledge Centre', 'route' => 'knowledge'],
             ['label' => 'News & Workshops', 'route' => 'news'],
@@ -181,6 +165,16 @@ return [
             ['label' => 'Terms and Conditions', 'route' => 'compliance', 'fragment' => 'terms'],
         ]],
         ['label' => 'Partner with Us', 'route' => 'partner', 'icon' => 'lucide-handshake'],
+    ],
+
+    /*
+     | Admin panel login created by `php artisan db:seed` (AdminSeeder).
+     | Set ADMIN_EMAIL / ADMIN_PASSWORD in .env before seeding production.
+     */
+    'admin' => [
+        'name' => env('ADMIN_NAME', 'Admin'),
+        'email' => env('ADMIN_EMAIL', 'admin@nkfsindia.in'),
+        'password' => env('ADMIN_PASSWORD', 'password'),
     ],
 
 ];

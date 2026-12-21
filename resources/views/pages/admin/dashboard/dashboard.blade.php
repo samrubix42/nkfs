@@ -6,7 +6,7 @@
         </div>
         <div class="flex gap-2">
             <a href="{{ route('admin.export', 'enquiries') }}" class="a-btn-ghost"><i class="ri-download-2-line"></i> Export CSV</a>
-            <a href="{{ route('admin.enquiries', ['status' => 'new']) }}" wire:navigate class="a-btn-primary"><i class="ri-inbox-line"></i> Review new</a>
+            <a href="{{ route('admin.enquiries', ['status' => 'new']) }}" class="a-btn-primary"><i class="ri-inbox-line"></i> Review new</a>
         </div>
     </div>
 
@@ -67,7 +67,7 @@
             <ul class="mt-5 space-y-3">
                 @foreach ($byStatus as [$label, $count, $key])
                     <li>
-                        <a href="{{ route('admin.enquiries', ['status' => $key]) }}" wire:navigate class="flex items-center justify-between text-sm hover:underline">
+                        <a href="{{ route('admin.enquiries', ['status' => $key]) }}" class="flex items-center justify-between text-sm hover:underline">
                             @include('partials.admin.status', ['status' => $key])
                             <span class="font-semibold text-navy-900 tabular-nums">{{ $count }}</span>
                         </a>
@@ -94,7 +94,7 @@
         <div class="a-card overflow-hidden xl:col-span-2">
             <div class="flex items-center justify-between border-b border-line px-5 py-4 sm:px-6">
                 <h3 class="font-display font-semibold text-navy-900">Recent enquiries</h3>
-                <a href="{{ route('admin.enquiries') }}" wire:navigate class="text-sm font-semibold text-teal-600 hover:underline">View all</a>
+                <a href="{{ route('admin.enquiries') }}" class="text-sm font-semibold text-teal-600 hover:underline">View all</a>
             </div>
             @if ($recent->isEmpty())
                 <div class="px-6 py-14 text-center text-sm text-muted"><i class="ri-inbox-line text-2xl text-slate-brand"></i><p class="mt-2">No enquiries yet.</p></div>
@@ -102,7 +102,7 @@
                 <ul class="divide-y divide-line">
                     @foreach ($recent as $e)
                         <li>
-                            <a href="{{ route('admin.enquiries', ['view' => $e->id]) }}" wire:navigate class="flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-[#fafbfc] sm:px-6">
+                            <a href="{{ route('admin.enquiries', ['view' => $e->id]) }}" class="flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-[#fafbfc] sm:px-6">
                                 <span class="grid size-9 shrink-0 place-items-center rounded-[10px] bg-[#f2f4f6] font-display text-sm font-semibold text-navy-900">{{ strtoupper(substr($e->first_name, 0, 1)) }}</span>
                                 <div class="min-w-0 flex-1">
                                     <p class="truncate text-sm font-semibold text-navy-900">{{ trim($e->first_name.' '.$e->last_name) }}</p>
@@ -121,7 +121,7 @@
         <div class="a-card overflow-hidden">
             <div class="flex items-center justify-between border-b border-line px-5 py-4 sm:px-6">
                 <h3 class="font-display font-semibold text-navy-900">Partner requests</h3>
-                <a href="{{ route('admin.partners') }}" wire:navigate class="text-sm font-semibold text-teal-600 hover:underline">View all</a>
+                <a href="{{ route('admin.partners') }}" class="text-sm font-semibold text-teal-600 hover:underline">View all</a>
             </div>
             @if ($recentPartners->isEmpty())
                 <div class="px-6 py-14 text-center text-sm text-muted"><i class="ri-shake-hands-line text-2xl text-slate-brand"></i><p class="mt-2">No partner requests yet.</p></div>
@@ -129,7 +129,7 @@
                 <ul class="divide-y divide-line">
                     @foreach ($recentPartners as $p)
                         <li>
-                            <a href="{{ route('admin.partners', ['view' => $p->id]) }}" wire:navigate class="block px-5 py-3.5 transition-colors hover:bg-[#fafbfc] sm:px-6">
+                            <a href="{{ route('admin.partners', ['view' => $p->id]) }}" class="block px-5 py-3.5 transition-colors hover:bg-[#fafbfc] sm:px-6">
                                 <div class="flex items-center justify-between gap-3">
                                     <p class="truncate text-sm font-semibold text-navy-900">{{ $p->name }}</p>
                                     <span class="shrink-0 text-xs text-muted">{{ $p->created_at->diffForHumans(short: true) }}</span>

@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\Enquiry;
 use App\Models\PartnerRequest;
+use App\Models\Service;
+use Database\Seeders\ServiceSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -18,6 +20,7 @@ class SiteTest extends TestCase
         parent::setUp();
 
         $this->withoutVite();
+        $this->seed(ServiceSeeder::class);
     }
 
     public function test_home_page_renders(): void
@@ -43,14 +46,10 @@ class SiteTest extends TestCase
 
     public function test_every_service_detail_page_renders(): void
     {
-        foreach (config('site.core_services') as $service) {
-            $this->get(route('services.show', $service['slug']))->assertOk()
-                ->assertSee(e(config('service_pages.'.$service['slug'].'.headline')), false);
-        }
-
-        foreach (config('site.consultancy_services') as $service) {
-            $this->get(route('consultancy.show', $service['slug']))->assertOk()
-                ->assertSee(e(config('service_pages.'.$service['slug'].'.headline')), false);
+        foreach (Service::all() as $service) {
+            $this->get($service->url())->assertOk()
+                ->assertSee(e($service->title), false)
+                ->assertSee($service->content, false);
         }
     }
 

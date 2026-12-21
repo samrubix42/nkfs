@@ -25,8 +25,8 @@
         <div class="col-span-1 lg:col-span-3">
             <h3 class="text-[1.2rem] font-bold text-navy-900">Core Services</h3>
             <ul class="mt-4 space-y-2.5 text-sm">
-                @foreach (array_slice(config('site.core_services'), 0, 6) as $service)
-                    <li><a href="{{ service_url($service['slug']) }}" wire:navigate class="hover:text-navy-900 hover:underline">{{ $service['title'] }}</a></li>
+                @foreach (site_services('core')->take(6) as $service)
+                    <li><a href="{{ $service->url() }}" wire:navigate class="hover:text-navy-900 hover:underline">{{ $service->title }}</a></li>
                 @endforeach
             </ul>
         </div>

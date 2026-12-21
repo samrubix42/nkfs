@@ -204,4 +204,107 @@ document.addEventListener('click', (event) => {
     if (link) event.preventDefault();
 });
 
+
+/*
+ * TinyMCE rich text editor bound to a Livewire property (self-hosted from public/tinymce).
+ * Markup: <div wire:ignore x-data="richEditor({ property, baseUrl, uploadUrl, contentCss, draftKey })"><textarea x-ref="editor"></textarea></div>
+ */
+Alpine.data('richEditor', ({ property, baseUrl, uploadUrl, contentCss = [], draftKey = 'new' }) => ({
+    editor: null,
+
+    init() {
+        if (!window.tinymce) return;
+
+        const csrf = document.querySelector('meta[name="csrf-token"]')?.content;
+
+        window.tinymce.init({
+            target: this.$refs.editor,
+            base_url: baseUrl,
+            suffix: '.min',
+            height: 640,
+            min_height: 400,
+            branding: false,
+            promotion: false,
+            browser_spellcheck: true,
+            contextmenu: 'link image table',
+            menubar: 'file edit view insert format tools table help',
+            toolbar_mode: 'sliding',
+            toolbar_sticky: true,
+            toolbar_sticky_offset: 64,
+            plugins: 'advlist anchor autolink autosave charmap code codesample directionality emoticons fullscreen help image insertdatetime link lists media nonbreaking preview quickbars searchreplace table visualblocks visualchars wordcount',
+            toolbar: [
+                'undo redo restoredraft | blocks styles fontsize | bold italic underline strikethrough | forecolor backcolor | alignleft aligncenter alignright alignjustify',
+                'bullist numlist outdent indent | link anchor image media table | blockquote hr charmap emoticons codesample insertdatetime | subscript superscript | removeformat | searchreplace visualblocks code preview fullscreen | help',
+            ],
+            block_formats: 'Paragraph=p; Heading 2=h2; Heading 3=h3; Heading 4=h4; Preformatted=pre',
+            font_size_formats: '14px 16px 18px 20px 24px 28px 32px',
+            style_formats: [
+                { title: 'Lead paragraph', selector: 'p', classes: 'lead' },
+                { title: 'Note box', block: 'div', classes: 'note', wrapper: true },
+                { title: 'Button link', selector: 'a', classes: 'button' },
+                { title: 'Two-column list', selector: 'ul', classes: 'columns-2' },
+            ],
+            color_map: [
+                '0d3360', 'Navy', '138f84', 'Teal', '0f776e', 'Dark teal', '16232e', 'Ink',
+                '55646e', 'Muted', 'dc2626', 'Red', 'd97706', 'Amber', 'ffffff', 'White',
+            ],
+            quickbars_selection_toolbar: 'bold italic underline | quicklink h2 h3 blockquote',
+            quickbars_insert_toolbar: 'quickimage quicktable hr',
+            link_assume_external_targets: true,
+            link_target_list: [{ title: 'Same tab', value: '' }, { title: 'New tab', value: '_blank' }],
+            image_caption: true,
+            image_advtab: true,
+            image_title: true,
+            automatic_uploads: true,
+            paste_data_images: true,
+            file_picker_types: 'image',
+            images_upload_handler: (blobInfo, progress) => this.upload(uploadUrl, csrf, blobInfo, progress),
+            media_live_embeds: true,
+            table_default_attributes: {},
+            table_default_styles: { width: '100%' },
+            autosave_prefix: `nkfs-editor-${draftKey}-`,
+            autosave_ask_before_unload: true,
+            autosave_retention: '1440m',
+            relative_urls: false,
+            convert_urls: false,
+            content_css: contentCss,
+            body_class: 'service-content',
+            content_style: 'body { padding: 1rem 1.25rem; background: #fff; }',
+            setup: (editor) => {
+                this.editor = editor;
+                editor.on('init', () => editor.setContent(this.$wire.get(property) || ''));
+                editor.on('change input undo redo', () => this.$wire.set(property, editor.getContent(), false));
+            },
+        });
+    },
+
+    destroy() {
+        this.editor?.remove();
+    },
+
+    // Send an image to the admin upload endpoint and resolve with its public URL.
+    upload(url, csrf, blobInfo, progress) {
+        return new Promise((resolve, reject) => {
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', url);
+            xhr.setRequestHeader('X-CSRF-TOKEN', csrf);
+            xhr.setRequestHeader('Accept', 'application/json');
+            xhr.upload.onprogress = (e) => progress((e.loaded / e.total) * 100);
+            xhr.onload = () => {
+                const json = JSON.parse(xhr.responseText || '{}');
+                if (xhr.status < 200 || xhr.status >= 300 || !json.location) {
+                    reject({ message: json.message || `Upload failed (HTTP ${xhr.status})`, remove: true });
+                    return;
+                }
+                resolve(json.location);
+            };
+            xhr.onerror = () => reject({ message: 'Upload failed: network error', remove: true });
+
+            const data = new FormData();
+            data.append('file', blobInfo.blob(), blobInfo.filename());
+            xhr.send(data);
+        });
+    },
+}));
+
 Livewire.start();

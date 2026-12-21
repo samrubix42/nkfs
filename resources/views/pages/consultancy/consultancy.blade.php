@@ -7,14 +7,14 @@
         <div class="container-x">
             <x-section-heading eyebrow="What we consult on" title="From MSME banking to estate planning" />
             <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach (config('site.consultancy_services') as $service)
-                    <a href="{{ service_url($service['slug']) }}" wire:navigate class="reveal service-card group">
+                @foreach (site_services('consultancy') as $service)
+                    <a href="{{ $service->url() }}" wire:navigate class="reveal service-card group">
                         <div class="overflow-hidden rounded-[16px]">
-                            <img src="{{ asset('images/services/'.$service['slug'].'.webp') }}" alt="" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]">
+                            <x-service-image :service="$service" class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                         </div>
                         <div class="flex flex-1 flex-col px-2 pt-5 pb-2">
-                            <h3 class="t-h3 font-semibold text-navy-900">{{ $service['title'] }}</h3>
-                            <p class="mt-2 flex-1 text-[0.95rem] leading-relaxed text-muted">{{ $service['text'] }}</p>
+                            <h3 class="t-h3 font-semibold text-navy-900">{{ $service->title }}</h3>
+                            <p class="mt-2 flex-1 text-[0.95rem] leading-relaxed text-muted">{{ $service->excerpt }}</p>
                             <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-600">Learn more <x-ri name="lucide-arrow-right" class="size-4 transition-transform group-hover:translate-x-1" /></span>
                         </div>
                     </a>

@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\EditorImageController;
 use App\Http\Controllers\Admin\ExportController;
+use App\Http\Middleware\EnsureUserIsAdmin;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -30,10 +32,15 @@ Route::livewire('/contact-us', 'pages::contact')->name('contact');
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::livewire('/login', 'pages::admin.login')->middleware('guest')->name('login');
 
-    Route::middleware('auth')->group(function () {
+    Route::middleware(['auth', EnsureUserIsAdmin::class])->group(function () {
         Route::livewire('/', 'pages::admin.dashboard')->name('dashboard');
         Route::livewire('/enquiries', 'pages::admin.enquiries')->name('enquiries');
         Route::livewire('/partners', 'pages::admin.partners')->name('partners');
+        Route::livewire('/services', 'pages::admin.services')->name('services');
+        Route::livewire('/services/create', 'pages::admin.service-form')->name('services.create');
+        Route::livewire('/services/{service}/edit', 'pages::admin.service-form')->name('services.edit');
+        Route::post('/editor/images', EditorImageController::class)->middleware('throttle:60,1')->name('editor.images');
+        Route::livewire('/settings', 'pages::admin.settings')->name('settings');
         Route::livewire('/account', 'pages::admin.account')->name('account');
         Route::get('/export/{type}', ExportController::class)->whereIn('type', ['enquiries', 'partners'])->name('export');
 

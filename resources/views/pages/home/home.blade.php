@@ -18,7 +18,7 @@
                     @foreach ([
                         ['lucide-award', config('site.experience_years').'+', 'Years of experience'],
                         ['lucide-users', config('site.clients').'+', 'Satisfied clients'],
-                        ['lucide-layers', count(config('site.core_services')) + count(config('site.consultancy_services')), 'Services offered'],
+                        ['lucide-layers', site_services()->count(), 'Services offered'],
                     ] as [$icon, $value, $label])
                         <div @class(['flex flex-col-reverse py-5', 'pr-3 sm:pr-6' => $loop->first, 'px-3 sm:px-6' => ! $loop->first])>
                             <dt class="mt-1 text-xs leading-snug text-muted sm:text-sm">{{ $label }}</dt>
@@ -160,15 +160,15 @@
             </div>
 
             <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach (config('site.core_services') as $service)
+                @foreach (site_services('core') as $service)
                     <li class="reveal">
-                        <a href="{{ service_url($service['slug']) }}" class="service-card group">
+                        <a href="{{ $service->url() }}" class="service-card group">
                             <div class="relative overflow-hidden rounded-[16px]">
-                                <img src="{{ asset('images/services/'.$service['slug'].'.webp') }}" alt="" width="800" height="600" loading="lazy" class="aspect-[16/10] sm:aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]">
+                                <x-service-image :service="$service" class="aspect-[16/10] sm:aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                             </div>
                             <div class="flex flex-1 flex-col px-2 pt-5 pb-2">
-                                <h3 class="t-h3 font-semibold text-navy-900">{{ $service['title'] }}</h3>
-                                <p class="mt-2 flex-1 text-[0.95rem] leading-relaxed text-muted">{{ $service['text'] }}</p>
+                                <h3 class="t-h3 font-semibold text-navy-900">{{ $service->title }}</h3>
+                                <p class="mt-2 flex-1 text-[0.95rem] leading-relaxed text-muted">{{ $service->excerpt }}</p>
                                 <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-600">Learn more <x-ri name="lucide-arrow-right" class="size-4 transition-transform group-hover:translate-x-1" /></span>
                             </div>
                         </a>
@@ -203,15 +203,15 @@
             <div class="marquee-track">
                 @foreach ([false, true] as $copy)
                     <ul class="flex shrink-0 gap-5 pr-5" @if ($copy) aria-hidden="true" @endif>
-                        @foreach (config('site.consultancy_services') as $service)
+                        @foreach (site_services('consultancy') as $service)
                             <li class="w-[270px] shrink-0 sm:w-[310px]">
-                                <a href="{{ service_url($service['slug']) }}" @if ($copy) tabindex="-1" @endif class="group block h-full rounded-[var(--radius-card)] border border-line bg-white p-2.5 transition-colors hover:border-teal-500/40">
+                                <a href="{{ $service->url() }}" @if ($copy) tabindex="-1" @endif class="group block h-full rounded-[var(--radius-card)] border border-line bg-white p-2.5 transition-colors hover:border-teal-500/40">
                                     <div class="overflow-hidden rounded-[16px]">
-                                        <img src="{{ asset('images/services/'.$service['slug'].'.webp') }}" alt="" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]">
+                                        <x-service-image :service="$service" class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                                     </div>
                                     <div class="px-2 pt-4 pb-2">
-                                        <h3 class="t-h3 font-semibold text-navy-900">{{ $service['title'] }}</h3>
-                                        <p class="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{{ $service['text'] }}</p>
+                                        <h3 class="t-h3 font-semibold text-navy-900">{{ $service->title }}</h3>
+                                        <p class="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{{ $service->excerpt }}</p>
                                     </div>
                                 </a>
                             </li>

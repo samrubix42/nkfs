@@ -20,6 +20,7 @@
         ['Dashboard', 'admin.dashboard', 'ri-dashboard-line', null],
         ['Enquiries', 'admin.enquiries', 'ri-inbox-line', \App\Models\Enquiry::where('status', 'new')->count()],
         ['Partner requests', 'admin.partners', 'ri-shake-hands-line', \App\Models\PartnerRequest::where('status', 'new')->count()],
+        ['Services', 'admin.services', 'ri-briefcase-4-line', null],
     ];
     $user = auth()->user();
 @endphp
@@ -40,8 +41,8 @@
         <nav class="flex-1 space-y-0.5 overflow-y-auto p-3" aria-label="Admin">
             <p class="px-3 pt-2 pb-2 font-mono text-[0.7rem] font-medium tracking-[0.08em] text-muted uppercase">Overview</p>
             @foreach ($nav as [$label, $route, $icon, $badge])
-                @php $active = request()->routeIs($route); @endphp
-                <a href="{{ route($route) }}" wire:navigate @class([
+                @php $active = request()->routeIs($route, $route.'.*'); @endphp
+                <a href="{{ route($route) }}" @class([
                     'group flex items-center gap-3 rounded-[10px] px-3 py-2 text-[0.9rem] font-semibold transition-colors',
                     'bg-navy-900 text-white' => $active,
                     'text-navy-900/75 hover:bg-[#f2f4f6] hover:text-navy-900' => ! $active,
@@ -55,7 +56,15 @@
             @endforeach
 
             <p class="px-3 pt-6 pb-2 font-mono text-[0.7rem] font-medium tracking-[0.08em] text-muted uppercase">Settings</p>
-            <a href="{{ route('admin.account') }}" wire:navigate @class([
+            <a href="{{ route('admin.settings') }}" @class([
+                'group flex items-center gap-3 rounded-[10px] px-3 py-2 text-[0.9rem] font-semibold transition-colors',
+                'bg-navy-900 text-white' => request()->routeIs('admin.settings'),
+                'text-navy-900/75 hover:bg-[#f2f4f6] hover:text-navy-900' => ! request()->routeIs('admin.settings'),
+            ])>
+                <i class="ri-settings-3-line text-[1.1rem] leading-none {{ request()->routeIs('admin.settings') ? 'text-teal-400' : 'text-slate-brand group-hover:text-navy-900' }}"></i>
+                <span>Site settings</span>
+            </a>
+            <a href="{{ route('admin.account') }}" @class([
                 'group flex items-center gap-3 rounded-[10px] px-3 py-2 text-[0.9rem] font-semibold transition-colors',
                 'bg-navy-900 text-white' => request()->routeIs('admin.account'),
                 'text-navy-900/75 hover:bg-[#f2f4f6] hover:text-navy-900' => ! request()->routeIs('admin.account'),
@@ -100,7 +109,7 @@
     </div>
 
     {{-- Toasts --}}
-    <div x-data="{ items: [] }" x-on:toast.window="const id = Date.now(); items.push({ id, message: $event.detail.message }); setTimeout(() => items = items.filter(i => i.id !== id), 2600)"
+    <div x-data="{ items: [] }" @if (session('toast')) x-init="$nextTick(() => $dispatch('toast', { message: @js(session('toast')) }))" @endif x-on:toast.window="const id = Date.now(); items.push({ id, message: $event.detail.message }); setTimeout(() => items = items.filter(i => i.id !== id), 2600)"
          class="pointer-events-none fixed right-4 bottom-4 z-[60] flex flex-col gap-2" aria-live="polite">
         <template x-for="item in items" :key="item.id">
             <div x-transition class="flex items-center gap-2.5 rounded-[12px] bg-navy-900 px-4 py-3 text-sm font-semibold text-white shadow-lg">

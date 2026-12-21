@@ -96,6 +96,38 @@ input[type='range'] { width: 100%; cursor: pointer; accent-color: var(--color-te
 /* Image service card */
 @utility service-card { @apply flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-white p-2.5 transition-[border-color,box-shadow] duration-200 hover:border-teal-500/40 hover:shadow-[var(--shadow-soft)]; }
 
+/* Rich HTML from the admin panel (service content) */
+.service-content {
+    @apply text-[1.05rem] leading-relaxed text-muted;
+    & > * + * { @apply mt-5; }
+    & h2 { @apply mt-12 text-[1.6rem] leading-tight font-bold text-navy-900 first:mt-0 sm:text-[1.9rem]; }
+    & h3 { @apply mt-8 t-h3 font-semibold text-navy-900; }
+    & h2 + *, & h3 + * { @apply mt-3; }
+    & a { @apply font-semibold text-teal-600 underline underline-offset-4 hover:text-teal-700; }
+    & strong { @apply font-semibold text-navy-900; }
+    & ul, & ol { @apply space-y-3 pl-0; }
+    & ul > li { @apply relative pl-8 before:absolute before:top-[0.55em] before:left-1 before:size-2.5 before:rounded-full before:bg-teal-500 before:content-['']; }
+    & ol { counter-reset: step; }
+    & ol > li { @apply relative rounded-[16px] border border-line bg-white py-4 pr-5 pl-14; counter-increment: step; }
+    & ol > li::before { @apply absolute top-4 left-4 grid size-7 place-items-center rounded-[8px] bg-teal-50 font-mono text-sm font-medium text-teal-600; content: counter(step); }
+    & blockquote { @apply border-l-4 border-teal-500 pl-5 text-navy-900 italic; }
+    & img { @apply rounded-[16px]; }
+    & table { @apply w-full border-collapse text-[0.95rem]; }
+    & th, & td { @apply border border-line px-3 py-2 text-left; }
+    & th { @apply bg-paper font-semibold text-navy-900; }
+    & hr { @apply my-10 border-line; }
+    & figure { @apply my-8; }
+    & figcaption { @apply mt-2 text-center text-sm text-muted; }
+    & iframe { @apply aspect-video h-auto w-full rounded-[16px]; }
+    & pre { @apply overflow-x-auto rounded-[12px] bg-navy-950 p-4 font-mono text-sm text-white; }
+    & :not(pre) > code { @apply rounded-[6px] bg-paper px-1.5 py-0.5 font-mono text-[0.9em] text-navy-900; }
+    & sub, & sup { @apply text-[0.75em]; }
+    & p.lead { @apply t-lead text-navy-900; }
+    & .note { @apply rounded-[16px] border border-teal-100 bg-teal-50 px-5 py-4 text-navy-900; }
+    & a.button { @apply inline-flex items-center rounded-[var(--radius-btn)] bg-teal-500 px-6 py-3 text-[0.9rem] font-semibold text-white no-underline hover:bg-teal-600 hover:text-white; }
+    & ul.columns-2 { @apply gap-x-8 space-y-0 sm:columns-2 [&>li]:mb-3 [&>li]:break-inside-avoid; }
+}
+
 /* Continuous auto-scroll row (two identical copies, shifted by half) */
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { overflow: hidden; }

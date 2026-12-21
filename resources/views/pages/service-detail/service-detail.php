@@ -1,47 +1,34 @@
 <?php
 
+use App\Models\Service;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Collection;
-use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 /*
- | One template for every core and consultancy service page.
- | Summary comes from config('site.*_services'), long-form copy from config('service_pages').
+ | One template for every core and consultancy service page, loaded from the services table.
+ | /core-services/{slug} shows 'core' services, /consultancy-services/{slug} shows 'consultancy' ones.
  */
 new class extends Component
 {
-    public string $slug;
-
-    public string $group = 'services';
+    public Service $service;
 
     public function mount(string $slug): void
     {
-        $this->slug = $slug;
-        $this->group = request()->routeIs('consultancy.show') ? 'consultancy' : 'services';
+        $type = request()->routeIs('consultancy.show') ? 'consultancy' : 'core';
 
-        abort_unless($this->service && config('service_pages.'.$slug), 404);
-    }
-
-    #[Computed]
-    public function services(): Collection
-    {
-        return collect(config($this->group === 'consultancy' ? 'site.consultancy_services' : 'site.core_services'));
-    }
-
-    #[Computed]
-    public function service(): ?array
-    {
-        return $this->services->firstWhere('slug', $this->slug);
+        $this->service = Service::active()->ofType($type)->where('slug', $slug)->firstOrFail();
     }
 
     public function render(): View
     {
+        $service = $this->service;
+
         return $this->view([
-            'service' => $this->service,
-            'page' => config('service_pages.'.$this->slug),
-            'groupLabel' => $this->group === 'consultancy' ? 'Consultancy Services' : 'Core Services',
-            'related' => $this->services->where('slug', '!=', $this->slug)->take(3)->values(),
-        ])->title($this->service['title']);
+            'groupRoute' => Service::ROUTES[$service->type][0],
+            'groupLabel' => $service->type_label,
+            'related' => site_services($service->type)->where('id', '!=', $service->id)->take(3),
+        ])
+            ->title($service->meta_title ?: $service->title)
+            ->layoutData(['description' => $service->meta_description ?: $service->excerpt]);
     }
 };
