@@ -1,5 +1,6 @@
 <?php
 
+use App\Mail\LeadSubmitted;
 use App\Models\PartnerRequest;
 use Livewire\Component;
 
@@ -21,7 +22,7 @@ new class extends Component
     {
         return [
             'name' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'email', 'max:150'],
+            'email' => ['nullable', 'email', 'max:150'],
             'phone' => ['required', 'string', 'regex:/^[0-9+\-\s]{7,20}$/'],
             'company' => ['nullable', 'string', 'max:150'],
             'message' => ['nullable', 'string', 'max:2000'],
@@ -32,7 +33,6 @@ new class extends Component
     {
         return [
             'name.required' => 'Please enter your full name.',
-            'email.required' => 'Please enter your email address.',
             'email.email' => 'Please enter a valid email address.',
             'phone.required' => 'Please enter your mobile number.',
             'phone.regex' => 'Please enter a valid mobile number (digits only).',
@@ -50,7 +50,9 @@ new class extends Component
     {
         $validated = $this->validate();
 
-        PartnerRequest::create(array_map(fn ($value) => $value === '' ? null : $value, $validated));
+        $lead = PartnerRequest::create(array_map(fn ($value) => $value === '' ? null : $value, $validated));
+
+        LeadSubmitted::notify($lead);
 
         $this->reset('name', 'email', 'phone', 'company', 'message');
         $this->sent = true;

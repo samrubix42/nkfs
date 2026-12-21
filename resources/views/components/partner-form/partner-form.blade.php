@@ -24,7 +24,7 @@
                     @error('name')<p class="field-msg">{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label for="pf-email" class="label">Email address <span class="text-red-500">*</span></label>
+                    <label for="pf-email" class="label">Email address <span class="font-normal text-muted">(optional)</span></label>
                     <div class="relative"><x-ri name="lucide-mail" class="field-icon" /><input id="pf-email" type="email" wire:model.blur="email" autocomplete="email" placeholder="you@example.com" @class(['field pl-11', 'field-error' => $errors->has('email')])></div>
                     @error('email')<p class="field-msg">{{ $message }}</p>@enderror
                 </div>

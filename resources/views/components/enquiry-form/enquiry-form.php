@@ -1,5 +1,6 @@
 <?php
 
+use App\Mail\LeadSubmitted;
 use App\Models\Enquiry;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
@@ -39,7 +40,7 @@ new class extends Component
         return [
             'first_name' => ['required', 'string', 'max:80'],
             'last_name' => ['nullable', 'string', 'max:80'],
-            'email' => ['required', 'email', 'max:150'],
+            'email' => ['nullable', 'email', 'max:150'],
             'phone' => ['required', 'string', 'regex:/^[0-9+\-\s]{7,20}$/'],
             'profile' => ['nullable', Rule::in(config('site.profiles'))],
             'location' => ['nullable', 'string', 'max:120'],
@@ -51,7 +52,6 @@ new class extends Component
     {
         return [
             'first_name.required' => 'Please enter your name.',
-            'email.required' => 'Please enter your email address.',
             'email.email' => 'Please enter a valid email address.',
             'phone.required' => 'Please enter your mobile number.',
             'phone.regex' => 'Please enter a valid mobile number (digits only).',
@@ -70,7 +70,9 @@ new class extends Component
     {
         $validated = $this->validate();
 
-        Enquiry::create(array_map(fn ($value) => $value === '' ? null : $value, $validated));
+        $lead = Enquiry::create(array_map(fn ($value) => $value === '' ? null : $value, $validated));
+
+        LeadSubmitted::notify($lead);
 
         $this->reset('first_name', 'last_name', 'email', 'phone', 'profile', 'location', 'message');
         $this->sent = true;

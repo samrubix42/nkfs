@@ -33,7 +33,7 @@
                     @error('phone')<p class="field-msg">{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label for="mf-email" class="label">Email <span class="text-red-500">*</span></label>
+                    <label for="mf-email" class="label">Email <span class="font-normal text-muted">(optional)</span></label>
                     <input id="mf-email" type="email" wire:model.blur="email" autocomplete="email" placeholder="you@example.com" @class(['field', 'field-error' => $errors->has('email')])>
                     @error('email')<p class="field-msg">{{ $message }}</p>@enderror
                 </div>
@@ -98,7 +98,7 @@
                         <input id="ef-last_name" wire:model.blur="last_name" autocomplete="family-name" placeholder="Sharma" class="field">
                     </div>
                     <div>
-                        <label for="ef-email" class="label">Email address <span class="text-red-500">*</span></label>
+                        <label for="ef-email" class="label">Email address <span class="font-normal text-muted">(optional)</span></label>
                         <div class="relative">
                             <x-ri name="lucide-mail" class="field-icon" />
                             <input id="ef-email" type="email" wire:model.blur="email" autocomplete="email" placeholder="you@example.com" @class(['field pl-11', 'field-error' => $errors->has('email')]) @error('email') aria-invalid="true" @enderror>

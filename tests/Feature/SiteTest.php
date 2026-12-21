@@ -2,11 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Mail\LeadSubmitted;
 use App\Models\Enquiry;
 use App\Models\PartnerRequest;
 use App\Models\Service;
 use Database\Seeders\ServiceSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
@@ -190,10 +192,81 @@ class SiteTest extends TestCase
     public function test_invalid_partner_request_is_rejected(): void
     {
         Livewire::test('partner-form')
+            ->set('email', 'not-an-email')
             ->call('submit')
             ->assertHasErrors(['name', 'email', 'phone']);
 
         $this->assertSame(0, PartnerRequest::count());
+    }
+
+    public function test_enquiry_is_emailed_to_the_contact_address(): void
+    {
+        Mail::fake();
+        config(['site.contact_mail' => 'owner@example.com']);
+
+        Livewire::test('enquiry-form')
+            ->set('first_name', 'Rahul')
+            ->set('email', 'rahul@example.com')
+            ->set('phone', '9876543210')
+            ->set('message', 'Need a home loan')
+            ->call('submit')
+            ->assertHasNoErrors();
+
+        Mail::assertSent(LeadSubmitted::class, function (LeadSubmitted $mail) {
+            return $mail->hasTo('owner@example.com')
+                && $mail->hasReplyTo('rahul@example.com')
+                && $mail->hasSubject('New enquiry: Rahul');
+        });
+        Mail::assertSentCount(1);
+    }
+
+    public function test_enquiry_email_lists_the_submitted_details(): void
+    {
+        $enquiry = Enquiry::factory()->create(['first_name' => 'Rahul', 'last_name' => null, 'email' => null, 'phone' => '9876543210', 'message' => 'Need a home loan']);
+
+        (new LeadSubmitted($enquiry))
+            ->assertSeeInHtml('9876543210')
+            ->assertSeeInHtml('Need a home loan')
+            ->assertSeeInHtml(route('admin.enquiries', ['view' => $enquiry->id]));
+    }
+
+    public function test_email_is_optional_on_both_forms(): void
+    {
+        Mail::fake();
+        config(['site.contact_mail' => 'owner@example.com']);
+
+        Livewire::test('enquiry-form')->set('first_name', 'Asha')->set('phone', '9876543210')->call('submit')->assertHasNoErrors();
+        Livewire::test('partner-form')->set('name', 'Asha Gupta')->set('phone', '9876543210')->call('submit')->assertHasNoErrors();
+
+        $this->assertDatabaseHas('enquiries', ['first_name' => 'Asha', 'email' => null]);
+        $this->assertDatabaseHas('partner_requests', ['name' => 'Asha Gupta', 'email' => null]);
+        Mail::assertSent(LeadSubmitted::class, fn (LeadSubmitted $mail) => $mail->hasSubject('New partner request: Asha Gupta') && $mail->replyTo === []);
+        Mail::assertSentCount(2);
+    }
+
+    public function test_no_email_is_sent_without_a_contact_address(): void
+    {
+        Mail::fake();
+        config(['site.contact_mail' => null]);
+
+        Livewire::test('partner-form')->set('name', 'Asha Gupta')->set('phone', '9876543210')->call('submit')->assertHasNoErrors();
+
+        Mail::assertNothingSent();
+        $this->assertSame(1, PartnerRequest::count());
+    }
+
+    public function test_mail_failure_still_saves_the_enquiry(): void
+    {
+        config(['site.contact_mail' => 'owner@example.com']);
+        Mail::shouldReceive('to')->andThrow(new \RuntimeException('SMTP down'));
+
+        Livewire::test('enquiry-form')
+            ->set('first_name', 'Rahul')
+            ->set('phone', '9876543210')
+            ->call('submit')
+            ->assertSee('Enquiry received');
+
+        $this->assertSame(1, Enquiry::count());
     }
 
     public function test_emoji_is_disabled_in_site_config(): void

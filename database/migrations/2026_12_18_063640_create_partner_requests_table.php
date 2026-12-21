@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('partner_requests', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('email');
+            $table->string('email')->nullable();
             $table->string('phone', 20);
             $table->string('company')->nullable();
             $table->text('message')->nullable();

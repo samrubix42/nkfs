@@ -15,6 +15,12 @@ return [
 
     'emoji' => false,
 
+    /*
+     | Inbox that receives an email whenever someone submits the enquiry or partner form.
+     | Set CONTACT_MAIL_ADDRESS in .env; leave it empty to stop the emails.
+     */
+    'contact_mail' => env('CONTACT_MAIL_ADDRESS'),
+
     'name' => 'NKFS FinVision',
     'legal_name' => 'N K Financial Services',
     'tagline' => "Today's Awareness, Tomorrow's Protection",
