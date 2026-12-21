@@ -15,10 +15,17 @@
                     <div wire:key="setting-{{ $field['name'] }}">
                         <label for="{{ $field['name'] }}" class="a-label">{{ $field['label'] }} @unless ($field['required'])<span class="font-normal text-muted">(optional)</span>@endunless</label>
                         <input id="{{ $field['name'] }}" type="{{ $field['type'] }}" wire:model="values.{{ $field['name'] }}" @class(['a-input', 'field-error' => $errors->has($error)])>
+                        @if ($field['hint'])<p class="mt-1.5 text-xs leading-relaxed text-muted">{{ $field['hint'] }}</p>@endif
                         @error($error)<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                     </div>
                 @endforeach
             </div>
+            @if ($group === 'Google Map' && preg_match('#^https://(www\.)?(google\.com/maps|maps\.google\.com/)#',$values['contact__map_embed'] ?? ''))
+                <div class="border-t border-line p-6 pt-5">
+                    <p class="a-label">Preview</p>
+                    <iframe src="{{ $values['contact__map_embed'] }}" title="Map preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="h-64 w-full rounded-[12px] border border-line"></iframe>
+                </div>
+            @endif
         </section>
     @endforeach
 

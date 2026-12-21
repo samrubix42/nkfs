@@ -23,6 +23,21 @@ class SiteTest extends TestCase
         $this->seed(ServiceSeeder::class);
     }
 
+    public function test_website_is_noindex(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+            ->assertSee('<meta name="robots" content="noindex, nofollow">', false);
+    }
+
+    public function test_footer_shows_the_office_map(): void
+    {
+        $this->get(route('about'))
+            ->assertOk()
+            ->assertSee('<iframe src="'.e(config('site.contact.map_embed')).'"', false);
+    }
+
     public function test_home_page_renders(): void
     {
         $this->get(route('home'))->assertOk()->assertSee(config('site.name'));

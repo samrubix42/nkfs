@@ -38,6 +38,11 @@
                 <li class="flex gap-3"><x-ri name="lucide-mail" class="mt-1 size-4 shrink-0 text-teal-600" /><a href="mailto:{{ config('site.contact.email') }}" class="break-all hover:text-navy-900">{{ config('site.contact.email') }}</a></li>
                 <li class="flex gap-3"><x-ri name="lucide-map-pin" class="mt-1 size-4 shrink-0 text-teal-600" /><a href="{{ config('site.contact.map') }}" target="_blank" rel="noopener" class="hover:text-navy-900">{{ config('site.contact.location') }}</a></li>
             </ul>
+            @if (config('site.contact.map_embed'))
+                <div class="mt-5 overflow-hidden rounded-[16px] border border-line bg-white">
+                    <iframe src="{{ config('site.contact.map_embed') }}" title="Google Map: {{ config('site.contact.location') }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="block h-44 w-full"></iframe>
+                </div>
+            @endif
         </div>
     </div>
 

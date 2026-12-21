@@ -15,9 +15,9 @@ class Setting extends Model
     public const CACHE_KEY = 'site-settings';
 
     /**
-     * Editable settings: key => [group, label, validation rules, input type].
+     * Editable settings: key => [group, label, validation rules, input type, optional hint].
      *
-     * @var array<string, array{0: string, 1: string, 2: list<string>, 3: string}>
+     * @var array<string, array{0: string, 1: string, 2: list<string>, 3: string, 4?: string}>
      */
     public const FIELDS = [
         'contact.phone' => ['Contact', 'Phone number', ['required', 'string', 'max:30', 'regex:/^[0-9+()\s-]+$/'], 'tel'],
@@ -26,6 +26,8 @@ class Setting extends Model
         'contact.support_email' => ['Contact', 'Support email', ['nullable', 'email', 'max:150'], 'email'],
         'contact.support_hours' => ['Contact', 'Support hours', ['nullable', 'string', 'max:100'], 'text'],
         'contact.location' => ['Contact', 'Location', ['nullable', 'string', 'max:200'], 'text'],
+        'contact.map' => ['Google Map', 'Google Maps link', ['nullable', 'url', 'max:500'], 'url', 'Used by "Get directions" and the address links. In Google Maps open your place and copy the address bar or Share → Copy link.'],
+        'contact.map_embed' => ['Google Map', 'Map embed', ['nullable', 'url', 'max:2000', 'regex:#^https://(www\.)?(google\.com/maps|maps\.google\.com/)#'], 'text', 'The map on the Contact page. In Google Maps choose Share → Embed a map → Copy HTML and paste the whole <iframe> code (or just its src link) here.'],
         'social.facebook' => ['Social links', 'Facebook', ['nullable', 'url', 'max:255'], 'url'],
         'social.instagram' => ['Social links', 'Instagram', ['nullable', 'url', 'max:255'], 'url'],
         'social.x' => ['Social links', 'X (Twitter)', ['nullable', 'url', 'max:255'], 'url'],

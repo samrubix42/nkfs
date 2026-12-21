@@ -56,6 +56,37 @@ class SettingTest extends TestCase
             ->assertSee('hello@example.com');
     }
 
+    public function test_pasted_google_map_iframe_is_saved_as_its_embed_url(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $src = 'https://www.google.com/maps/embed?pb=!1m18!1m12&amp;hl=en';
+
+        Livewire::test('pages::admin.settings')
+            ->set('values.contact__map_embed', '<iframe src="'.$src.'" width="600" height="450" style="border:0;" allowfullscreen=""></iframe>')
+            ->set('values.contact__map', 'https://maps.app.goo.gl/abc123')
+            ->call('save')
+            ->assertHasNoErrors();
+
+        Setting::applyToConfig();
+
+        $this->get(route('contact'))
+            ->assertOk()
+            ->assertSee('<iframe src="'.e(html_entity_decode($src)).'"', false)
+            ->assertSee('https://maps.app.goo.gl/abc123', false);
+    }
+
+    public function test_map_embed_must_be_a_google_maps_url(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+
+        Livewire::test('pages::admin.settings')
+            ->set('values.contact__map_embed', 'https://evil.example.com/maps')
+            ->call('save')
+            ->assertHasErrors(['values.contact__map_embed' => 'regex']);
+
+        $this->assertDatabaseCount('settings', 0);
+    }
+
     public function test_invalid_settings_are_rejected(): void
     {
         $this->actingAs(User::factory()->admin()->create());
