@@ -39,6 +39,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::livewire('/services', 'pages::admin.services')->name('services');
         Route::livewire('/services/create', 'pages::admin.service-form')->name('services.create');
         Route::livewire('/services/{service}/edit', 'pages::admin.service-form')->name('services.edit');
+        Route::livewire('/videos', 'pages::admin.videos')->name('videos');
+        Route::livewire('/testimonials', 'pages::admin.testimonials')->name('testimonials');
         Route::post('/editor/images', EditorImageController::class)->middleware('throttle:60,1')->name('editor.images');
         Route::livewire('/settings', 'pages::admin.settings')->name('settings');
         Route::livewire('/account', 'pages::admin.account')->name('account');

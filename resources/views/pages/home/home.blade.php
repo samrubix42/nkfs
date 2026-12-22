@@ -306,7 +306,8 @@
         </div>
     </section>
 
-    {{-- Reviews (auto-slide) --}}
+    {{-- Reviews (auto-slide, managed in Admin → Testimonials) --}}
+    @if ($testimonials->isNotEmpty())
     <section class="py-14 sm:py-20 lg:py-24">
         <div class="container-x grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div class="lg:col-span-4">
@@ -317,28 +318,29 @@
 
             <div x-data="slider(6000)" x-on:mouseenter="stop()" x-on:mouseleave="start()" x-on:focusin="stop()" x-on:focusout="start()" x-on:pointerdown="stop()" x-on:visibilitychange.document="document.hidden ? stop() : start()" class="reveal min-w-0 rounded-[28px] bg-navy-900 p-6 text-white sm:rounded-[32px] sm:p-12 lg:col-span-8" aria-roledescription="carousel" aria-label="Client reviews">
                 <div x-ref="track" x-on:scroll.passive="sync()" class="relative flex snap-x snap-mandatory gap-8 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                    @foreach (config('site.testimonials') as $testimonial)
+                    @foreach ($testimonials as $testimonial)
                         <figure class="flex w-full shrink-0 snap-start snap-always flex-col" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ $loop->count }}">
                             <x-ri name="lucide-quote" class="size-9 text-teal-400 sm:size-11" />
-                            <blockquote class="mt-6 t-h3 leading-relaxed font-medium sm:text-[1.5rem]">{{ $testimonial['quote'] }}</blockquote>
+                            <blockquote class="mt-6 t-h3 leading-relaxed font-medium sm:text-[1.5rem]">{{ $testimonial->quote }}</blockquote>
                             <figcaption class="mt-10 flex items-center gap-4">
-                                <span class="grid size-12 shrink-0 place-items-center rounded-[14px] bg-teal-500 font-display font-semibold">{{ \Illuminate\Support\Str::of($testimonial['name'])->after('. ')->substr(0, 1) }}</span>
+                                <span class="grid size-12 shrink-0 place-items-center rounded-[14px] bg-teal-500 font-display font-semibold">{{ $testimonial->initial }}</span>
                                 <span>
-                                    <span class="block font-semibold">{{ $testimonial['name'] }}</span>
-                                    <span class="block text-sm text-white/60">{{ $testimonial['role'] }}</span>
+                                    <span class="block font-semibold">{{ $testimonial->name }}</span>
+                                    <span class="block text-sm text-white/60">{{ $testimonial->role }}</span>
                                 </span>
                             </figcaption>
                         </figure>
                     @endforeach
                 </div>
                 <div class="mt-10 flex gap-2">
-                    @foreach (config('site.testimonials') as $testimonial)
+                    @foreach ($testimonials as $testimonial)
                         <button type="button" x-on:click="go({{ $loop->index }})" :class="index === {{ $loop->index }} ? 'bg-teal-500' : 'bg-line'" :aria-current="index === {{ $loop->index }}" aria-label="Show review {{ $loop->iteration }}" class="h-6 w-10 rounded-[2px] bg-line bg-clip-content py-2.5 transition-colors"></button>
                     @endforeach
                 </div>
             </div>
         </div>
     </section>
+    @endif
 
     {{-- Call to action --}}
     <x-cta />

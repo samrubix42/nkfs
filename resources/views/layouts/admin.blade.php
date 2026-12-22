@@ -21,6 +21,8 @@
         ['Enquiries', 'admin.enquiries', 'ri-inbox-line', \App\Models\Enquiry::where('status', 'new')->count()],
         ['Partner requests', 'admin.partners', 'ri-shake-hands-line', \App\Models\PartnerRequest::where('status', 'new')->count()],
         ['Services', 'admin.services', 'ri-briefcase-4-line', null],
+        ['Videos', 'admin.videos', 'ri-youtube-line', null],
+        ['Testimonials', 'admin.testimonials', 'ri-chat-quote-line', null],
     ];
     $user = auth()->user();
 @endphp

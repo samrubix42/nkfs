@@ -22,6 +22,30 @@
         </div>
     </section>
 
+    {{-- YouTube videos (managed in Admin → Videos) --}}
+    @if ($videos->isNotEmpty())
+        <section class="pb-14 sm:pb-20 lg:pb-24">
+            <div class="container-x">
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($videos as $video)
+                        <article wire:key="video-{{ $video->id }}" class="reveal overflow-hidden rounded-[24px] border border-line bg-white" x-data="{ playing: false }">
+                            <div class="relative aspect-video bg-navy-950">
+                                <template x-if="playing">
+                                    <iframe :src="@js($video->embed_url.'?autoplay=1&rel=0')" title="{{ $video->title }}" class="absolute inset-0 size-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                </template>
+                                <button type="button" x-show="! playing" x-on:click="playing = true" class="group absolute inset-0 block" aria-label="Play {{ $video->title }}">
+                                    <img src="{{ $video->thumbnail_url }}" alt="" width="480" height="360" loading="lazy" class="absolute inset-0 size-full object-cover">
+                                    <span class="absolute inset-0 bg-navy-950/25 transition-colors group-hover:bg-navy-950/10"></span>
+                                    <span class="absolute top-1/2 left-1/2 grid size-16 -translate-1/2 place-items-center rounded-full bg-white text-navy-900 transition-transform group-hover:scale-105"><x-ri name="ri-play-fill" class="size-7" /></span>
+                                </button>
+                            </div>
+                            <h3 class="p-5 font-display text-[1.05rem] leading-snug font-semibold text-navy-900">{{ $video->title }}</h3>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
 
     @include('partials.knowledge-nav', ['current' => 'videos'])
 

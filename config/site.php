@@ -117,12 +117,6 @@ return [
         ['title' => 'Ongoing Review', 'text' => 'Periodic portfolio reviews to keep you on track as life changes.'],
     ],
 
-    'testimonials' => [
-        ['name' => 'Mr. S. Pan', 'role' => 'Head of Accounts, DCIPL, Kolkata', 'quote' => 'NKFS helped us bring structure to our banking costs and working capital. Their guidance is practical, prompt and always in our interest.'],
-        ['name' => 'Mr. K. Kundu', 'role' => 'MD & CEO, NLK Engineering, Kolkata', 'quote' => 'Over the past three years NKFS has been a dependable partner for our financial decisions. Their banking expertise has made a real difference.'],
-        ['name' => 'Mr. U. Kundu', 'role' => 'CFO, NLK Engineering & Director, DCIPL', 'quote' => 'A partnership of two years built on trust. Clear advice, transparent communication and excellent follow-up on every issue.'],
-    ],
-
     'articles' => [
         ['title' => 'Understanding Goal-Based Financial Planning', 'tag' => 'Planning', 'image' => 'financial-planning', 'text' => 'Why tying every investment to a specific goal, amount and date leads to better decisions and fewer surprises.', 'url' => 'https://nkfsfinvision.in/goal-based-financial-planning/'],
         ['title' => 'MSME Loan Eligibility & Best Practices', 'tag' => 'MSME', 'image' => 'msme-regulatory-grievances-with-bank', 'text' => 'What lenders look for in an MSME loan application, and how to prepare a file that gets approved faster.', 'url' => 'https://nkfsfinvision.in/msme-regulatory-grievances-with-bank/'],
